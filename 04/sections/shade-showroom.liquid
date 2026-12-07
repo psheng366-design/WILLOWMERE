@@ -1,0 +1,152 @@
+{%- liquid
+  assign lampshades = section.settings.collection
+  assign catalog_url = lampshades.url | default: routes.all_products_collection_url
+  assign brand_name = section.settings.brand_name | default: shop.name
+  assign morning_image = section.settings.morning_image
+  assign night_image = section.settings.night_image
+  assign ray_angles = '0,30,60,90,120,150,180,210,240,270,300,330' | split: ','
+-%}
+
+{{ 'shade-showroom.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  @font-face {
+    font-family: "Shade Studio Instrument";
+    font-weight: 400 600;
+    font-style: normal;
+    font-display: swap;
+    src: url({{ 'shade-instrument-sans.woff2' | asset_url | json }}) format("woff2");
+  }
+{%- endstyle -%}
+<script type="module" src="{{ 'shade-showroom.js' | asset_url }}"></script>
+
+<shade-showroom class="shade-showroom" data-scene="{{ section.settings.default_scene }}">
+  <div class="shade-showroom__layer shade-showroom__moving">
+    {%- if morning_image != blank -%}
+      {{ morning_image | image_url: width: 2800 | image_tag: class: 'shade-showroom__room-photo', widths: '720, 1200, 1920, 2800', sizes: '(max-aspect-ratio: 16/9) 178vh, 100vw', loading: 'eager', alt: 'Patterned lampshades in the showroom in daylight' }}
+    {%- else -%}
+      <img class="shade-showroom__room-photo" src="{{ 'showroom-morning.jpg' | asset_url }}" width="2752" height="1536" alt="Patterned lampshades in the showroom in daylight">
+    {%- endif -%}
+    {%- if night_image != blank -%}
+      {{ night_image | image_url: width: 2800 | image_tag: class: 'shade-showroom__room-photo shade-showroom__room-night', widths: '720, 1200, 1920, 2800', sizes: '(max-aspect-ratio: 16/9) 178vh, 100vw', loading: 'eager', alt: 'The showroom at night with the lamps lit' }}
+    {%- else -%}
+      <img class="shade-showroom__room-photo shade-showroom__room-night" src="{{ 'showroom-night.jpg' | asset_url }}" width="2752" height="1536" alt="The same showroom at night with the lamps lit">
+    {%- endif -%}
+  </div>
+  <div class="shade-showroom__layer shade-showroom__fallback-fog" aria-hidden="true"></div>
+  <canvas class="shade-showroom__layer shade-showroom__fog" width="1" height="1" aria-hidden="true"></canvas>
+  <div class="shade-showroom__layer shade-showroom__ui-scrim" aria-hidden="true"></div>
+
+  <div class="shade-showroom__ui">
+    <header class="shade-showroom__bar">
+      <a class="shade-showroom__logo" href="{{ routes.root_url }}">
+        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          {%- for angle in ray_angles -%}
+            <path d="M18.3 3.5h3.4l.9 8.4h-5.2Z" transform="rotate({{ angle }} 20 20)"></path>
+          {%- endfor -%}
+        </svg>
+        <span>{{ brand_name | escape }}</span>
+      </a>
+      <p class="shade-showroom__category">{{ section.settings.category | escape }}</p>
+      <div class="shade-showroom__side">
+        <a class="shade-showroom__cta" href="{{ catalog_url }}" data-open>{{ section.settings.browse_label | escape }} <span aria-hidden="true">↗</span></a>
+        <a class="shade-showroom__cart" href="{{ routes.cart_url }}" aria-label="{{ 'templates.cart.cart' | t }}">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M5 8h14l1.5 12h-17L5 8Zm4 1V6a3 3 0 0 1 6 0v3"></path>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <h1 class="shade-showroom__heading">
+      <span class="shade-showroom__line-one">{{ section.settings.headline_one | escape }}</span>
+      <span><em>{{ section.settings.headline_accent | escape }}</em> <span class="shade-showroom__line-two">{{ section.settings.headline_two | escape }}</span></span>
+    </h1>
+
+    <div class="shade-showroom__dock">
+      <div class="shade-showroom__toggle" role="group" aria-label="Time of day">
+        <button class="shade-showroom__morning-control" data-mode="morning" type="button" aria-pressed="{% if section.settings.default_scene == 'morning' %}true{% else %}false{% endif %}">
+          <strong>Morning</strong><small>Soft daylight</small>
+        </button>
+        <button class="shade-showroom__night-control" data-mode="night" type="button" aria-pressed="{% if section.settings.default_scene == 'night' %}true{% else %}false{% endif %}">
+          <strong>Night</strong><small>Warm evening light</small>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="shade-showroom__collection" aria-labelledby="ShadeCollection-{{ section.id }}">
+    <div class="shade-showroom__collection-panel">
+      <header class="shade-showroom__collection-header">
+        <h2 id="ShadeCollection-{{ section.id }}">{{ section.settings.browse_label | escape }}</h2>
+        <button class="shade-showroom__close" data-close type="button" aria-label="Close shade collection">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </header>
+      <div data-catalog>
+        {%- if lampshades != blank and lampshades.products_count > 0 -%}
+          <ul class="shade-showroom__grid">
+            {%- for shade in lampshades.products limit: 15 -%}
+              <li>
+                <a class="shade-showroom__shade-card" href="{{ shade.url }}">
+                  {%- if shade.featured_image -%}
+                    {{ shade.featured_image | image_url: width: 420 | image_tag: loading: 'lazy', alt: '' }}
+                  {%- endif -%}
+                  <span>{{ shade.title | escape }}</span><small>{{ shade.price | money }}</small>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- else -%}
+          {% render 'shade-showroom-reference-cards', section_id: section.id %}
+        {%- endif -%}
+        <a class="shade-showroom__catalog-link" href="{{ catalog_url }}">View collection <span aria-hidden="true">↗</span></a>
+      </div>
+      <section class="shade-showroom__shade-detail" data-detail hidden>
+        <button class="shade-showroom__back-button" data-back type="button">← All shades</button>
+        <div data-detail-photo></div>
+        <div>
+          <h3 data-detail-title></h3>
+          <p class="shade-showroom__shade-family" data-detail-family></p>
+          <p data-detail-note></p>
+        </div>
+      </section>
+    </div>
+  </dialog>
+</shade-showroom>
+
+{% schema %}
+{
+  "name": "Shade Studio showroom",
+  "tag": "section",
+  "class": "section-shade-showroom",
+  "limit": 1,
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    { "type": "text", "id": "brand_name", "label": "Brand name", "default": "Shade Studio" },
+    { "type": "text", "id": "category", "label": "Short collection description", "default": "Drum lampshade collection" },
+    { "type": "text", "id": "headline_one", "label": "Headline line 1", "default": "One room." },
+    { "type": "text", "id": "headline_accent", "label": "Headline line 2 accent", "default": "Two" },
+    { "type": "text", "id": "headline_two", "label": "Headline line 2 ending", "default": "moods." },
+    { "type": "text", "id": "browse_label", "label": "Browse button and dialog title", "default": "Browse shades" },
+    { "type": "image_picker", "id": "morning_image", "label": "Morning showroom photo" },
+    { "type": "image_picker", "id": "night_image", "label": "Night showroom photo" },
+    {
+      "type": "select",
+      "id": "default_scene",
+      "label": "Opening light",
+      "default": "night",
+      "options": [
+        { "value": "morning", "label": "Morning" },
+        { "value": "night", "label": "Night" }
+      ]
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Shopify lampshade collection",
+      "info": "Choose a collection to replace the photo previews with linked products and live prices."
+    }
+  ],
+  "presets": [{ "name": "Shade Studio showroom" }]
+}
+{% endschema %}
