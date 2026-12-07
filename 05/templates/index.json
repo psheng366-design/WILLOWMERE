@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "showroom": {
+      "type": "shade-showroom",
+      "settings": {
+        "brand_name": "Shade Studio",
+        "default_scene": "night"
+      }
+    }
+  },
+  "order": ["showroom"]
+}
