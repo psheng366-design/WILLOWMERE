@@ -1,12 +1,31 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "showroom": {
       "type": "shade-showroom",
       "settings": {
         "brand_name": "Shade Studio",
-        "default_scene": "night"
+        "category": "Drum lampshade collection",
+        "headline_one": "One room.",
+        "headline_accent": "Two",
+        "headline_two": "moods.",
+        "browse_label": "Browse shades",
+        "morning_image": "shopify://shop_images/83793ec91a3bdd17ce22ed844b4e4aeb.jpg",
+        "night_image": "shopify://shop_images/ed38e99c3c8488d0123757eadf9c8031.jpg",
+        "default_scene": "night",
+        "collection": ""
       }
     }
   },
-  "order": ["showroom"]
+  "order": [
+    "showroom"
+  ]
 }
