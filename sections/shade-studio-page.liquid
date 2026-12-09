@@ -1,0 +1,127 @@
+{%- liquid
+  assign page_kind = section.settings.page_kind
+  assign shop_url = routes.all_products_collection_url | append: '?view=shade-catalog'
+  assign guide_url = routes.all_products_collection_url | append: '?view=shade-guide'
+  assign studio_url = routes.all_products_collection_url | append: '?view=shade-studio'
+  if pages['shade-guide'].template_suffix == 'shade-guide'
+    assign guide_url = pages['shade-guide'].url
+  endif
+  if pages['shade-studio'].template_suffix == 'shade-studio'
+    assign studio_url = pages['shade-studio'].url
+  endif
+  assign shop_collection = collection | default: collections.all
+-%}
+
+{{ 'shade-showroom.css' | asset_url | stylesheet_tag }}
+{{ 'shade-studio-pages.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  @font-face {
+    font-family: "Shade Studio Instrument";
+    font-weight: 400 600;
+    font-style: normal;
+    font-display: swap;
+    src: url({{ 'shade-instrument-sans.woff2' | asset_url | json }}) format("woff2");
+  }
+{%- endstyle -%}
+
+<div class="shade-studio-page">
+  <nav class="shade-studio-page__nav" aria-label="Shade Studio navigation">
+    <a href="{{ routes.root_url }}">Home</a>
+    <a href="{{ shop_url }}"{% if page_kind == 'catalog' %} aria-current="page"{% endif %}>Shop shades</a>
+    <a href="{{ guide_url }}"{% if page_kind == 'guide' %} aria-current="page"{% endif %}>Shade guide</a>
+    <a href="{{ studio_url }}"{% if page_kind == 'studio' %} aria-current="page"{% endif %}>Our studio</a>
+  </nav>
+
+  {%- case page_kind -%}
+    {%- when 'catalog' -%}
+      <header class="shade-studio-page__intro">
+        <h1>Shop lampshades</h1>
+        <p>Compare botanical prints, geometric patterns and perforated drum shades.</p>
+      </header>
+      <div class="shade-studio-page__content">
+        {%- if shop_collection != blank and shop_collection.products_count > 0 -%}
+          {% render 'shade-showroom-product-cards', lampshades: shop_collection, display_limit: 20 %}
+          {%- if shop_collection.products_count > 20 -%}
+            <a class="shade-home-content__link shade-studio-page__button" href="{{ shop_collection.url | default: routes.all_products_collection_url }}">View all products <span aria-hidden="true">↗</span></a>
+          {%- endif -%}
+        {%- else -%}
+          {% render 'shade-showroom-reference-cards', section_id: section.id, disclosure: true %}
+        {%- endif -%}
+      </div>
+    {%- when 'guide' -%}
+      <header class="shade-studio-page__intro">
+        <h1>How to choose a lampshade</h1>
+        <p>Check the fitting first, then compare the proportions and how the pattern looks in different light.</p>
+      </header>
+      <div class="shade-studio-page__content shade-studio-page__guide">
+        <div class="shade-studio-page__photo">
+          {% render 'shade-studio-image',
+            photo: section.settings.morning_image,
+            asset_name: 'showroom-morning.jpg',
+            alt_text: 'Different drum shades on pendant and table lamps in a daylight room',
+            image_sizes: '(max-width: 749px) 100vw, 46vw'
+          %}
+        </div>
+        <ol class="shade-studio-page__steps">
+          <li><h2>Check the fitting</h2><p>Look at how your existing shade attaches to the lamp and compare it with the fitting described on the product page.</p></li>
+          <li><h2>Measure the space</h2><p>Measure the width and height of your existing shade or the space around the lamp. Check that the new shade clears nearby walls, furniture and doors.</p></li>
+          <li><h2>Consider the light</h2><p>Compare a printed shade in daylight and with the lamp on. Perforated shades show a different pattern once light comes through the openings.</p></li>
+        </ol>
+      </div>
+      <div class="shade-studio-page__content shade-studio-page__actions">
+        <a class="shade-home-content__link" href="{{ shop_url }}">Browse the shades <span aria-hidden="true">↗</span></a>
+      </div>
+    {%- when 'studio' -%}
+      <header class="shade-studio-page__intro">
+        <h1>Inside the studio</h1>
+        <p>One room, seen in natural daylight and under the warm light of pendant and table lamps.</p>
+      </header>
+      <div class="shade-studio-page__content shade-studio-page__rooms">
+        <figure>
+          {% render 'shade-studio-image',
+            photo: section.settings.morning_image,
+            asset_name: 'showroom-morning.jpg',
+            alt_text: 'The shade collection in a room lit by daylight',
+            image_sizes: '(max-width: 749px) 100vw, 47vw'
+          %}
+          <figcaption>In daylight</figcaption>
+        </figure>
+        <figure>
+          {% render 'shade-studio-image',
+            photo: section.settings.night_image,
+            asset_name: 'showroom-night.jpg',
+            alt_text: 'The same room at night with the lamps lit',
+            image_sizes: '(max-width: 749px) 100vw, 47vw'
+          %}
+          <figcaption>After dark</figcaption>
+        </figure>
+      </div>
+      <div class="shade-studio-page__content shade-studio-page__actions">
+        <a class="shade-home-content__link" href="{{ shop_url }}">Explore the collection <span aria-hidden="true">↗</span></a>
+        <a class="shade-home-content__link" href="{{ guide_url }}">Read the shade guide <span aria-hidden="true">↗</span></a>
+      </div>
+  {%- endcase -%}
+</div>
+
+{% schema %}
+{
+  "name": "Shade Studio page",
+  "tag": "section",
+  "class": "section-shade-studio-page",
+  "settings": [
+    {
+      "type": "select",
+      "id": "page_kind",
+      "label": "Page content",
+      "options": [
+        { "value": "catalog", "label": "Shop shades" },
+        { "value": "guide", "label": "Shade guide" },
+        { "value": "studio", "label": "Our studio" }
+      ],
+      "default": "catalog"
+    },
+    { "type": "image_picker", "id": "morning_image", "label": "Morning showroom photo" },
+    { "type": "image_picker", "id": "night_image", "label": "Night showroom photo" }
+  ]
+}
+{% endschema %}

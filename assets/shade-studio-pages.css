@@ -1,0 +1,103 @@
+.shade-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+}
+.shade-spread--night { color: #fff3e2; background: #2a211a; }
+.shade-spread--guide { background: #e8dec9; }
+.shade-spread--guide .shade-spread__photo { order: 1; }
+.shade-spread__photo { overflow: hidden; min-height: clamp(290px, 41vw, 580px); }
+.shade-spread__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 42% 50%; }
+.shade-spread__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  padding: clamp(32px, 6vw, 106px) clamp(24px, 5.8vw, 108px);
+}
+.shade-spread__copy p { font-size: clamp(15px, 1.25vw, 20px); max-width: 32ch; margin: 16px 0 22px; }
+.shade-spread--night .shade-home-content__link { border-color: #fff3e2; }
+.shade-spread--night .shade-home-content__link:hover { background: #fff3e2; color: #2a211a; }
+
+.shade-studio-page {
+  --studio-paper: #faf7ef;
+  --studio-line: #d5c8b1;
+  color: #261d17;
+  background: var(--studio-paper);
+  font: 16px/1.5 "Shade Studio Instrument", system-ui, sans-serif;
+  letter-spacing: normal;
+  padding: clamp(26px, 4vw, 58px) clamp(18px, 5vw, 78px) clamp(42px, 7vw, 94px);
+}
+.shade-studio-page :is(h1, h2, p, figure, ol) { margin: 0; }
+.shade-studio-page :is(h1, h2) { font-family: inherit; color: inherit; font-weight: 500; letter-spacing: -.04em; }
+.shade-studio-page h1 { font-size: clamp(40px, 7vw, 100px); line-height: .99; }
+.shade-studio-page h2 { font-size: clamp(22px, 3vw, 40px); line-height: 1.05; }
+.shade-studio-page :is(a, summary):focus-visible { outline: 2px solid #594733; outline-offset: 3px; }
+.shade-studio-page__nav, .shade-studio-page__intro, .shade-studio-page__content { max-width: 1300px; margin-inline: auto; }
+.shade-studio-page__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1px 21px;
+  border-bottom: 1px solid var(--studio-line);
+}
+.shade-studio-page__nav a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  color: inherit;
+  font-size: 14px;
+  text-decoration: none;
+}
+.shade-studio-page__nav a:hover, .shade-studio-page__nav a[aria-current] { text-decoration: underline; text-underline-offset: .28em; }
+.shade-studio-page__intro { padding-block: clamp(32px, 5vw, 76px) clamp(26px, 4vw, 54px); }
+.shade-studio-page__intro p { max-width: 48ch; font-size: clamp(16px, 1.75vw, 22px); margin-top: 17px; }
+.shade-studio-page .shade-showroom__grid { margin: 0; gap: clamp(9px, 1.55vw, 22px); }
+.shade-studio-page .shade-showroom__shade-card { background: #eee8da; border-radius: 0; }
+.shade-studio-page .shade-showroom__shade-card span { font: 600 16px/1.35 "Shade Studio Instrument", system-ui, sans-serif; }
+.shade-catalog__preview .shade-showroom__shade-card {
+  position: relative;
+  cursor: pointer;
+  height: auto;
+  padding: 10px clamp(8px, 1.3vw, 18px) 17px;
+  list-style: none;
+}
+.shade-catalog__preview summary::-webkit-details-marker { display: none; }
+.shade-catalog__preview summary::after { content: "+"; position: absolute; bottom: 8px; right: 9px; font-size: 17px; }
+.shade-catalog__preview[open] summary::after { content: "−"; }
+.shade-catalog__preview p { padding: 10px 8px 0; font-size: 14px; }
+.shade-studio-page__guide, .shade-studio-page__rooms { display: grid; gap: clamp(15px, 3vw, 43px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shade-studio-page__photo { min-height: min(54vw, 520px); }
+.shade-studio-page :is(.shade-studio-page__photo, figure) img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
+.shade-studio-page .shade-studio-page__photo img { height: 100%; }
+.shade-studio-page__steps { padding-left: 22px; }
+.shade-studio-page__steps li { border-top: 1px solid var(--studio-line); padding: 16px 0 23px; }
+.shade-studio-page__steps p { max-width: 40ch; margin-top: 9px; }
+.shade-studio-page figcaption { margin-top: 11px; font-size: 14px; font-weight: 600; }
+.shade-studio-page__actions { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-top: 28px; }
+.shade-studio-page__button { margin-top: 22px; }
+
+@media (max-width: 820px) {
+  .shade-showroom__nav {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 16px;
+    padding-inline: 6px;
+  }
+  .shade-showroom__nav a { display: flex; align-items: center; min-height: 37px; }
+  .shade-showroom__side { grid-column: 2; grid-row: 1; }
+  .shade-showroom__heading { margin-top: clamp(17px, 4svh, 32px); }
+}
+@media (max-width: 749px) {
+  .shade-spread, .shade-studio-page__guide, .shade-studio-page__rooms { grid-template-columns: 1fr; }
+  .shade-spread--guide .shade-spread__photo { order: 0; }
+  .shade-spread__photo { min-height: 0; aspect-ratio: 5 / 4; }
+  .shade-spread__copy { padding-block: 38px 44px; }
+  .shade-studio-page__photo { min-height: 0; }
+  .shade-studio-page .shade-showroom__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-height: 450px) {
+  .shade-showroom__heading { margin-top: 8px; }
+}

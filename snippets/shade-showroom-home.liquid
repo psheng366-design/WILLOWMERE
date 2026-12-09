@@ -1,0 +1,58 @@
+{% doc %}
+  Renders the homepage's showroom feature, lampshade gallery and guide feature.
+  @param {string} section_id - Owning showroom section ID.
+  @param {collection} lampshades - Collection selected in the showroom.
+  @param {string} catalog_url - Link to the shop or catalog page.
+  @param {string} guide_url - Link to the guide page.
+  @param {string} studio_url - Link to the studio page.
+  @param {string} category - Merchant's collection description.
+  @param {image} [morning_image] - Daytime showroom photo.
+  @param {image} [night_image] - Nighttime showroom photo.
+{% enddoc %}
+
+{%- assign preview_id = section_id | append: '-home' -%}
+<div class="shade-home-content" data-showroom-home>
+  <section class="shade-spread shade-spread--night" aria-labelledby="ShadeFeatureTitle-{{ section_id }}">
+    <div class="shade-spread__photo">
+      {% render 'shade-studio-image',
+        photo: night_image,
+        asset_name: 'showroom-night.jpg',
+        alt_text: 'Warm light through patterned pendant and table lampshades',
+        image_sizes: '(max-width: 749px) 100vw, 57vw'
+      %}
+    </div>
+    <div class="shade-spread__copy">
+      <h2 id="ShadeFeatureTitle-{{ section_id }}">After the lights come on</h2>
+      <p>See how printed fabric and perforated shades change from daylight to evening in the same room.</p>
+      <a class="shade-home-content__link" href="{{ studio_url }}">Explore the studio <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="shade-home-content__collection" aria-labelledby="ShadeCatalogTitle-{{ section_id }}">
+    <header class="shade-home-content__header">
+      <h2 id="ShadeCatalogTitle-{{ section_id }}">{{ category | default: 'Drum lampshade collection' | escape }}</h2>
+      <a class="shade-home-content__link" href="{{ catalog_url }}">View all shades <span aria-hidden="true">↗</span></a>
+    </header>
+    {%- if lampshades != blank and lampshades.products_count > 0 -%}
+      {% render 'shade-showroom-product-cards', lampshades: lampshades, display_limit: 10 %}
+    {%- else -%}
+      {% render 'shade-showroom-reference-cards', section_id: preview_id %}
+    {%- endif -%}
+  </section>
+
+  <section class="shade-spread shade-spread--guide" aria-labelledby="ShadeGuideFeatureTitle-{{ section_id }}">
+    <div class="shade-spread__photo">
+      {% render 'shade-studio-image',
+        photo: morning_image,
+        asset_name: 'showroom-morning.jpg',
+        alt_text: 'Drum shades shown as pendant and table lamps in daylight',
+        image_sizes: '(max-width: 749px) 100vw, 50vw'
+      %}
+    </div>
+    <div class="shade-spread__copy">
+      <h2 id="ShadeGuideFeatureTitle-{{ section_id }}">Find the right shade</h2>
+      <p>Start with the lamp you already have. Check the fitting, then compare sizes and patterns in the room where it will sit.</p>
+      <a class="shade-home-content__link" href="{{ guide_url }}">Read the shade guide <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</div>

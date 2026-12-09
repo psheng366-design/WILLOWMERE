@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "shade-studio-page",
+      "settings": {
+        "page_kind": "studio"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

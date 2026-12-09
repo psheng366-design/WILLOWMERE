@@ -1,112 +1,78 @@
+{% doc %}
+  Lists all reference shades from their aligned original photos.
+  @param {string} section_id - Prefix for the clipping paths.
+  @param {boolean} [disclosure] - Use expandable descriptions on the catalog page.
+{% enddoc %}
+
 <ul class="shade-showroom__grid">
-  <li>
-    <button type="button" class="shade-showroom__shade-card" data-reference data-title="Ember Bloom" data-family="Perforated floral" data-note="A flower made from pinpoints opens across the dark drum. Warm flecks pick out the petals and the perforated lower rim.">
-      <svg viewBox="108 154 800 676" aria-hidden="true" focusable="false">
-        <defs><clipPath id="Shade-{{ section_id }}-3"><path d="M157 240 C182 226 343 215 499 213 C658 209 804 217 831 229 L834 718 C829 758 692 800 499 802 C307 804 192 776 177 741Z"></path></clipPath></defs>
-        <g transform="translate(508 790) scale(1.0207715133531157) rotate(0.9350113144107326) translate(-494 -802)" clip-path="url(#Shade-{{ section_id }}-3)">
-          <image data-src="{{ 'shade-3.jpg' | asset_url }}" width="1000" height="1000"></image>
-        </g>
-      </svg>
-      <span>Ember Bloom</span><small>Perforated floral</small>
-    </button>
-  </li>
-  <li>
-    <button type="button" class="shade-showroom__shade-card" data-reference data-title="Midnight Lattice" data-family="Diamond cutout" data-note="A diagonal lattice frames jewel-like accents. The gold-toned cuts stand out against the dark face of the shade.">
-      <svg viewBox="108 154 800 676" aria-hidden="true" focusable="false">
-        <defs><clipPath id="Shade-{{ section_id }}-2"><path d="M134 197 C169 182 347 181 490 182 C651 181 816 184 848 197 L839 691 C837 721 839 730 827 741 C787 778 663 800 490 801 C309 800 163 771 149 732Z"></path></clipPath></defs>
-        <g transform="translate(508 790) scale(0.9635854341736695) rotate(0) translate(-491 -801)" clip-path="url(#Shade-{{ section_id }}-2)">
-          <image data-src="{{ 'shade-2.jpg' | asset_url }}" width="1000" height="1000"></image>
-        </g>
-      </svg>
-      <span>Midnight Lattice</span><small>Diamond cutout</small>
-    </button>
-  </li>
-  <li>
-    <button type="button" class="shade-showroom__shade-card" data-reference data-title="Silver Lattice" data-family="Diamond cutout" data-note="A silvery finish gives the diagonal pattern a quieter contrast. The small reflective accents catch the eye around the drum.">
-      <svg viewBox="108 154 800 676" aria-hidden="true" focusable="false">
-        <defs><clipPath id="Shade-{{ section_id }}-4"><path d="M153 229 C193 218 361 213 509 213 C658 212 823 217 877 226 L870 750 C863 788 736 824 511 826 C313 825 177 800 160 758Z"></path></clipPath></defs>
-        <g transform="translate(508 790) scale(0.9502762430939227) rotate(0.2374120922541266) translate(-515 -826)" clip-path="url(#Shade-{{ section_id }}-4)">
-          <image data-src="{{ 'shade-4.jpg' | asset_url }}" width="1000" height="1000"></image>
-        </g>
-      </svg>
-      <span>Silver Lattice</span><small>Diamond cutout</small>
-    </button>
-  </li>
-  <li>
-    <button type="button" class="shade-showroom__shade-card" data-reference data-title="Starlight" data-family="Star cutout" data-note="Small and large stars spread across the silver-grey surface. Amber and pale tones show through the cut shapes in the product photo.">
-      <svg viewBox="108 154 800 676" aria-hidden="true" focusable="false">
-        <defs><clipPath id="Shade-{{ section_id }}-5"><path d="M120 201 C163 191 319 188 468 188 C616 186 765 188 805 196 L803 689 C790 734 691 763 504 767 C312 770 164 743 138 714Z"></path></clipPath></defs>
-        <g transform="translate(508 790) scale(1.0043795620437956) rotate(0.4182099414970967) translate(-462.5 -767)" clip-path="url(#Shade-{{ section_id }}-5)">
-          <image data-src="{{ 'shade-5.jpg' | asset_url }}" width="1000" height="1000"></image>
-        </g>
-      </svg>
-      <span>Starlight</span><small>Star cutout</small>
-    </button>
-  </li>
-  <li>
-    <button type="button" class="shade-showroom__shade-card" data-reference data-title="Silver Petal" data-family="Floral cutout" data-note="Groups of tiny flower-shaped cuts sit beside larger petal openings. The spacing leaves patches of the silver-grey surface visible.">
-      <svg viewBox="108 154 800 676" aria-hidden="true" focusable="false">
-        <defs><clipPath id="Shade-{{ section_id }}-6"><path d="M138 247 C197 235 355 231 495 230 C643 227 796 231 839 242 L837 748 C824 792 700 816 492 817 C296 815 169 794 148 770Z"></path></clipPath></defs>
-        <g transform="translate(508 790) scale(0.9814550641940085) rotate(0.4086648209901469) translate(-488.5 -817)" clip-path="url(#Shade-{{ section_id }}-6)">
-          <image data-src="{{ 'shade-6.jpg' | asset_url }}" width="1000" height="1000"></image>
-        </g>
-      </svg>
-      <span>Silver Petal</span><small>Floral cutout</small>
-    </button>
-  </li>
-  <li>
-    <button type="button" class="shade-showroom__shade-card" data-reference data-title="Pinpoint Garden" data-family="Perforated floral" data-note="Tight clusters of small perforations build a floral pattern around the drum, with larger circles running along the top.">
-      <svg viewBox="108 154 800 676" aria-hidden="true" focusable="false">
-        <defs><clipPath id="Shade-{{ section_id }}-7"><path d="M122 199 C162 190 349 186 511 186 C668 184 825 190 883 200 L880 747 C867 790 733 824 516 825 C304 824 154 801 128 762Z"></path></clipPath></defs>
-        <g transform="translate(508 790) scale(0.9040735873850198) rotate(-0.07529007428978707) translate(-502.5 -825)" clip-path="url(#Shade-{{ section_id }}-7)">
-          <image data-src="{{ 'shade-7.jpg' | asset_url }}" width="1000" height="1000"></image>
-        </g>
-      </svg>
-      <span>Pinpoint Garden</span><small>Perforated floral</small>
-    </button>
-  </li>
-  <li>
-    <button type="button" class="shade-showroom__shade-card" data-reference data-title="Golden Fern" data-family="Botanical print" data-note="Fine leaf veins, dark stems and ochre fronds overlap in a layered botanical print.">
-      <svg viewBox="108 154 800 676" aria-hidden="true" focusable="false">
-        <defs><clipPath id="Shade-{{ section_id }}-8"><path d="M226 251 C251 242 387 234 546 232 C658 231 791 240 847 250 L842 734 C821 761 735 780 578 782 C413 783 287 769 232 736Z"></path></clipPath></defs>
-        <g transform="translate(508 790) scale(1.107890499194847) rotate(0.09226365537661607) translate(-536.5 -782)" clip-path="url(#Shade-{{ section_id }}-8)">
-          <image data-src="{{ 'shade-8.jpg' | asset_url }}" width="1000" height="1000"></image>
-        </g>
-      </svg>
-      <span>Golden Fern</span><small>Botanical print</small>
-    </button>
-  </li>
-  <li>
-    <button type="button" class="shade-showroom__shade-card" data-reference data-title="Woodland" data-family="Illustrated print" data-note="Foxes and woodland animals appear among small leaves and branches, with rust-red accents scattered through the print.">
-      <svg viewBox="108 154 800 676" aria-hidden="true" focusable="false">
-        <defs><clipPath id="Shade-{{ section_id }}-9"><path d="M194 238 C247 226 382 218 495 218 C616 216 737 216 786 231 L785 697 C766 723 650 739 501 740 C351 742 240 721 207 697Z"></path></clipPath></defs>
-        <g transform="translate(508 790) scale(1.162162162162162) rotate(0.6774523079699137) translate(-490 -740)" clip-path="url(#Shade-{{ section_id }}-9)">
-          <image data-src="{{ 'shade-9.jpg' | asset_url }}" width="1000" height="1000"></image>
-        </g>
-      </svg>
-      <span>Woodland</span><small>Illustrated print</small>
-    </button>
-  </li>
-  <li>
-    <button type="button" class="shade-showroom__shade-card" data-reference data-title="Sun Circles" data-family="Geometric print" data-note="Rings, dots and fine radial lines repeat across a pale ground, with circles in muted yellow and orange.">
-      <svg viewBox="108 154 800 676" aria-hidden="true" focusable="false">
-        <defs><clipPath id="Shade-{{ section_id }}-10"><path d="M172 237 C213 226 370 222 496 222 C653 221 766 225 829 237 L821 742 C788 774 649 794 498 795 C343 796 222 780 179 743Z"></path></clipPath></defs>
-        <g transform="translate(508 790) scale(1.0471841704718416) rotate(0) translate(-500.5 -795)" clip-path="url(#Shade-{{ section_id }}-10)">
-          <image data-src="{{ 'shade-10.jpg' | asset_url }}" width="1000" height="1000"></image>
-        </g>
-      </svg>
-      <span>Sun Circles</span><small>Geometric print</small>
-    </button>
-  </li>
-  <li>
-    <button type="button" class="shade-showroom__shade-card" data-reference data-title="Thistle" data-family="Botanical print" data-note="Long stems and repeated flower heads fill the shade in soft greens and muted neutrals.">
-      <svg viewBox="108 154 800 676" aria-hidden="true" focusable="false">
-        <defs><clipPath id="Shade-{{ section_id }}-1"><path d="M174 217 C293 199 704 199 836 215 L830 727 C810 758 679 792 496 794 C331 793 202 771 181 731Z"></path></clipPath></defs>
-        <g transform="translate(508 790) scale(1.039274924471299) rotate(0.17309850512015207) translate(-505 -794)" clip-path="url(#Shade-{{ section_id }}-1)">
-          <image data-src="{{ 'shade-1.jpg' | asset_url }}" width="1000" height="1000"></image>
-        </g>
-      </svg>
-      <span>Thistle</span><small>Botanical print</small>
-    </button>
-  </li>
+  {% render 'shade-showroom-reference-card',
+    section_id: section_id, disclosure: disclosure, number: 3,
+    name: 'Ember Bloom', family: 'Perforated floral',
+    note: 'A flower made from pinpoints opens across the dark drum. Warm flecks pick out the petals and the perforated lower rim.',
+    shape: 'M157 240 C182 226 343 215 499 213 C658 209 804 217 831 229 L834 718 C829 758 692 800 499 802 C307 804 192 776 177 741Z',
+    alignment: 'translate(508 790) scale(1.0207715133531157) rotate(0.9350113144107326) translate(-494 -802)'
+  %}
+  {% render 'shade-showroom-reference-card',
+    section_id: section_id, disclosure: disclosure, number: 2,
+    name: 'Midnight Lattice', family: 'Diamond cutout',
+    note: 'A diagonal lattice frames jewel-like accents. The gold-toned cuts stand out against the dark face of the shade.',
+    shape: 'M134 197 C169 182 347 181 490 182 C651 181 816 184 848 197 L839 691 C837 721 839 730 827 741 C787 778 663 800 490 801 C309 800 163 771 149 732Z',
+    alignment: 'translate(508 790) scale(0.9635854341736695) rotate(0) translate(-491 -801)'
+  %}
+  {% render 'shade-showroom-reference-card',
+    section_id: section_id, disclosure: disclosure, number: 4,
+    name: 'Silver Lattice', family: 'Diamond cutout',
+    note: 'A silvery finish gives the diagonal pattern a quieter contrast. The small reflective accents catch the eye around the drum.',
+    shape: 'M153 229 C193 218 361 213 509 213 C658 212 823 217 877 226 L870 750 C863 788 736 824 511 826 C313 825 177 800 160 758Z',
+    alignment: 'translate(508 790) scale(0.9502762430939227) rotate(0.2374120922541266) translate(-515 -826)'
+  %}
+  {% render 'shade-showroom-reference-card',
+    section_id: section_id, disclosure: disclosure, number: 5,
+    name: 'Starlight', family: 'Star cutout',
+    note: 'Small and large stars spread across the silver-grey surface. Amber and pale tones show through the cut shapes in the product photo.',
+    shape: 'M120 201 C163 191 319 188 468 188 C616 186 765 188 805 196 L803 689 C790 734 691 763 504 767 C312 770 164 743 138 714Z',
+    alignment: 'translate(508 790) scale(1.0043795620437956) rotate(0.4182099414970967) translate(-462.5 -767)'
+  %}
+  {% render 'shade-showroom-reference-card',
+    section_id: section_id, disclosure: disclosure, number: 6,
+    name: 'Silver Petal', family: 'Floral cutout',
+    note: 'Groups of tiny flower-shaped cuts sit beside larger petal openings. The spacing leaves patches of the silver-grey surface visible.',
+    shape: 'M138 247 C197 235 355 231 495 230 C643 227 796 231 839 242 L837 748 C824 792 700 816 492 817 C296 815 169 794 148 770Z',
+    alignment: 'translate(508 790) scale(0.9814550641940085) rotate(0.4086648209901469) translate(-488.5 -817)'
+  %}
+  {% render 'shade-showroom-reference-card',
+    section_id: section_id, disclosure: disclosure, number: 7,
+    name: 'Pinpoint Garden', family: 'Perforated floral',
+    note: 'Tight clusters of small perforations build a floral pattern around the drum, with larger circles running along the top.',
+    shape: 'M122 199 C162 190 349 186 511 186 C668 184 825 190 883 200 L880 747 C867 790 733 824 516 825 C304 824 154 801 128 762Z',
+    alignment: 'translate(508 790) scale(0.9040735873850198) rotate(-0.07529007428978707) translate(-502.5 -825)'
+  %}
+  {% render 'shade-showroom-reference-card',
+    section_id: section_id, disclosure: disclosure, number: 8,
+    name: 'Golden Fern', family: 'Botanical print',
+    note: 'Fine leaf veins, dark stems and ochre fronds overlap in a layered botanical print.',
+    shape: 'M226 251 C251 242 387 234 546 232 C658 231 791 240 847 250 L842 734 C821 761 735 780 578 782 C413 783 287 769 232 736Z',
+    alignment: 'translate(508 790) scale(1.107890499194847) rotate(0.09226365537661607) translate(-536.5 -782)'
+  %}
+  {% render 'shade-showroom-reference-card',
+    section_id: section_id, disclosure: disclosure, number: 9,
+    name: 'Woodland', family: 'Illustrated print',
+    note: 'Foxes and woodland animals appear among small leaves and branches, with rust-red accents scattered through the print.',
+    shape: 'M194 238 C247 226 382 218 495 218 C616 216 737 216 786 231 L785 697 C766 723 650 739 501 740 C351 742 240 721 207 697Z',
+    alignment: 'translate(508 790) scale(1.162162162162162) rotate(0.6774523079699137) translate(-490 -740)'
+  %}
+  {% render 'shade-showroom-reference-card',
+    section_id: section_id, disclosure: disclosure, number: 10,
+    name: 'Sun Circles', family: 'Geometric print',
+    note: 'Rings, dots and fine radial lines repeat across a pale ground, with circles in muted yellow and orange.',
+    shape: 'M172 237 C213 226 370 222 496 222 C653 221 766 225 829 237 L821 742 C788 774 649 794 498 795 C343 796 222 780 179 743Z',
+    alignment: 'translate(508 790) scale(1.0471841704718416) rotate(0) translate(-500.5 -795)'
+  %}
+  {% render 'shade-showroom-reference-card',
+    section_id: section_id, disclosure: disclosure, number: 1,
+    name: 'Thistle', family: 'Botanical print',
+    note: 'Long stems and repeated flower heads fill the shade in soft greens and muted neutrals.',
+    shape: 'M174 217 C293 199 704 199 836 215 L830 727 C810 758 679 792 496 794 C331 793 202 771 181 731Z',
+    alignment: 'translate(508 790) scale(1.039274924471299) rotate(0.17309850512015207) translate(-505 -794)'
+  %}
 </ul>

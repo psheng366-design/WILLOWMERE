@@ -149,6 +149,7 @@ class ShadeShowroom extends HTMLElement {
 
     this.canvas = this.querySelector('canvas');
     this.dialog = this.querySelector('dialog');
+    this.section = this.closest('.section-shade-showroom') ?? this.parentElement;
     this.photos = [...this.querySelectorAll('.shade-showroom__room-photo')];
     this.controls = [...this.querySelectorAll('[data-mode]')];
     this.preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -160,8 +161,8 @@ class ShadeShowroom extends HTMLElement {
     this.events = new AbortController();
     const { signal } = this.events;
 
-    this.addEventListener('click', (event) => this.handleClick(event), { signal });
-    this.dialog.addEventListener('close', () => this.resetCatalog(), { signal });
+    this.section.addEventListener('click', (event) => this.handleClick(event), { signal });
+    this.dialog?.addEventListener('close', () => this.resetCatalog(), { signal });
     this.preference.addEventListener('change', () => this.schedule(), { signal });
     this.canvas.addEventListener('webglcontextlost', (event) => {
       event.preventDefault();
@@ -172,6 +173,7 @@ class ShadeShowroom extends HTMLElement {
     this.canvas.addEventListener('webglcontextrestored', () => this.initFog(), { signal });
     this.sizeObserver = new ResizeObserver(() => this.resize());
     this.sizeObserver.observe(this);
+    this.setupHomePreviews();
     this.initFog();
     this.showScene(this.night);
   }
@@ -180,6 +182,7 @@ class ShadeShowroom extends HTMLElement {
     this.events?.abort();
     this.events = undefined;
     this.sizeObserver?.disconnect();
+    this.photoObserver?.disconnect();
     cancelAnimationFrame(this.frameId);
     this.frameId = undefined;
     this.fog?.destroy();
@@ -288,30 +291,52 @@ class ShadeShowroom extends HTMLElement {
   }
 
   handleClick(event) {
-    const control = event.target.closest('[data-mode], [data-open], [data-close], [data-reference], [data-back]');
+    const control = event.target.closest('[data-mode], [data-close], [data-reference], [data-back]');
     if (control?.hasAttribute('data-mode')) {
       this.chooseMode(Number(control.dataset.mode === 'night'));
-    } else if (control?.hasAttribute('data-open') && typeof this.dialog.showModal === 'function') {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      this.resetCatalog();
-      for (const image of this.dialog.querySelectorAll('image[data-src]')) {
-        image.setAttribute('href', image.dataset.src);
-        image.removeAttribute('data-src');
-      }
-      this.dialog.showModal();
     } else if (control?.hasAttribute('data-close') || event.target === this.dialog) {
-      this.dialog.close();
-    } else if (control?.hasAttribute('data-reference')) {
+      this.dialog?.close();
+    } else if (control?.hasAttribute('data-reference') && this.dialog) {
+      if (!this.dialog.open) {
+        if (typeof this.dialog.showModal !== 'function') return;
+        this.openCatalog();
+      }
       this.showReference(control);
     } else if (control?.hasAttribute('data-back')) {
       this.resetCatalog(true);
     }
   }
 
+  loadPhoto(image) {
+    if (!image.dataset.src) return;
+    image.setAttribute('href', image.dataset.src);
+    image.removeAttribute('data-src');
+  }
+
+  setupHomePreviews() {
+    const photos = this.section.querySelectorAll('[data-showroom-home] image[data-src]');
+    if (photos.length === 0) return;
+    this.photoObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const image = entry.target.querySelector('image');
+        if (image) this.loadPhoto(image);
+        this.photoObserver.unobserve(entry.target);
+      }
+    }, { rootMargin: '240px' });
+    photos.forEach((image) => this.photoObserver.observe(image.closest('svg')));
+  }
+
+  openCatalog() {
+    this.resetCatalog();
+    this.dialog.querySelectorAll('image[data-src]').forEach((image) => this.loadPhoto(image));
+    this.dialog.showModal();
+  }
+
   showReference(button) {
     const dialog = this.dialog;
     const photo = button.querySelector('svg').cloneNode(true);
+    this.loadPhoto(photo.querySelector('image'));
     const clip = photo.querySelector('clipPath');
     clip.id += '-detail';
     photo.querySelector('g').setAttribute('clip-path', `url(#${clip.id})`);
@@ -323,7 +348,8 @@ class ShadeShowroom extends HTMLElement {
     dialog.querySelector('[data-detail-title]').textContent = button.dataset.title;
     dialog.querySelector('[data-detail-family]').textContent = button.dataset.family;
     dialog.querySelector('[data-detail-note]').textContent = button.dataset.note;
-    this.lastReference = button;
+    this.lastReference = [...dialog.querySelectorAll('[data-reference]')]
+      .find((item) => item.dataset.title === button.dataset.title);
     dialog.querySelector('[data-catalog]').hidden = true;
     dialog.querySelector('[data-detail]').hidden = false;
     dialog.querySelector('[data-back]').focus();

@@ -1,6 +1,17 @@
 {%- liquid
-  assign lampshades = section.settings.collection
+  assign lampshades = section.settings.collection | default: collections.all
   assign catalog_url = lampshades.url | default: routes.all_products_collection_url
+  if lampshades == blank or lampshades.products_count == 0
+    assign catalog_url = routes.all_products_collection_url | append: '?view=shade-catalog'
+  endif
+  assign guide_url = routes.all_products_collection_url | append: '?view=shade-guide'
+  assign studio_url = routes.all_products_collection_url | append: '?view=shade-studio'
+  if pages['shade-guide'].template_suffix == 'shade-guide'
+    assign guide_url = pages['shade-guide'].url
+  endif
+  if pages['shade-studio'].template_suffix == 'shade-studio'
+    assign studio_url = pages['shade-studio'].url
+  endif
   assign brand_name = section.settings.brand_name | default: shop.name
   assign morning_image = section.settings.morning_image
   assign night_image = section.settings.night_image
@@ -8,6 +19,7 @@
 -%}
 
 {{ 'shade-showroom.css' | asset_url | stylesheet_tag }}
+{{ 'shade-studio-pages.css' | asset_url | stylesheet_tag }}
 {%- style -%}
   @font-face {
     font-family: "Shade Studio Instrument";
@@ -46,9 +58,17 @@
         </svg>
         <span>{{ brand_name | escape }}</span>
       </a>
-      <p class="shade-showroom__category">{{ section.settings.category | escape }}</p>
+      <nav class="shade-showroom__nav" aria-label="Store navigation">
+        <a href="{{ catalog_url }}">Shop shades</a>
+        <a href="{{ guide_url }}">Shade guide</a>
+        <a href="{{ studio_url }}">Our studio</a>
+      </nav>
       <div class="shade-showroom__side">
-        <a class="shade-showroom__cta" href="{{ catalog_url }}" data-open>{{ section.settings.browse_label | escape }} <span aria-hidden="true">↗</span></a>
+        <a class="shade-showroom__cart" href="{{ routes.search_url }}" aria-label="{{ 'general.search.search' | t }}">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="10.5" cy="10.5" r="5.8"></circle><path d="m15 15 4.5 4.5"></path>
+          </svg>
+        </a>
         <a class="shade-showroom__cart" href="{{ routes.cart_url }}" aria-label="{{ 'templates.cart.cart' | t }}">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M5 8h14l1.5 12h-17L5 8Zm4 1V6a3 3 0 0 1 6 0v3"></path>
@@ -71,9 +91,13 @@
           <strong>Night</strong><small>Warm evening light</small>
         </button>
       </div>
+      <a class="shade-showroom__explore" href="{{ catalog_url }}">
+        Explore the collection <span aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
 
+  {%- if lampshades == blank or lampshades.products_count == 0 -%}
   <dialog class="shade-showroom__collection" aria-labelledby="ShadeCollection-{{ section.id }}">
     <div class="shade-showroom__collection-panel">
       <header class="shade-showroom__collection-header">
@@ -83,22 +107,7 @@
         </button>
       </header>
       <div data-catalog>
-        {%- if lampshades != blank and lampshades.products_count > 0 -%}
-          <ul class="shade-showroom__grid">
-            {%- for shade in lampshades.products limit: 15 -%}
-              <li>
-                <a class="shade-showroom__shade-card" href="{{ shade.url }}">
-                  {%- if shade.featured_image -%}
-                    {{ shade.featured_image | image_url: width: 420 | image_tag: loading: 'lazy', alt: '' }}
-                  {%- endif -%}
-                  <span>{{ shade.title | escape }}</span><small>{{ shade.price | money }}</small>
-                </a>
-              </li>
-            {%- endfor -%}
-          </ul>
-        {%- else -%}
-          {% render 'shade-showroom-reference-cards', section_id: section.id %}
-        {%- endif -%}
+        {% render 'shade-showroom-reference-cards', section_id: section.id %}
         <a class="shade-showroom__catalog-link" href="{{ catalog_url }}">View collection <span aria-hidden="true">↗</span></a>
       </div>
       <section class="shade-showroom__shade-detail" data-detail hidden>
@@ -112,7 +121,19 @@
       </section>
     </div>
   </dialog>
+  {%- endif -%}
 </shade-showroom>
+
+{% render 'shade-showroom-home',
+  section_id: section.id,
+  lampshades: lampshades,
+  catalog_url: catalog_url,
+  guide_url: guide_url,
+  studio_url: studio_url,
+  category: section.settings.category,
+  morning_image: morning_image,
+  night_image: night_image
+%}
 
 {% schema %}
 {

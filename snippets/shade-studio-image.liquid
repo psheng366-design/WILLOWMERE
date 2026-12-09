@@ -1,0 +1,13 @@
+{% doc %}
+  Renders a merchant-selected showroom photo or its bundled default.
+  @param {image} [photo] - Shopify image picker value.
+  @param {string} asset_name - Bundled image filename.
+  @param {string} alt_text - Image description.
+  @param {string} [image_sizes] - Responsive sizes value.
+{% enddoc %}
+
+{%- if photo != blank -%}
+  {{ photo | image_url: width: 1920 | image_tag: widths: '480, 720, 960, 1440, 1920', sizes: image_sizes, loading: 'lazy', alt: alt_text }}
+{%- else -%}
+  <img src="{{ asset_name | asset_url }}" width="2752" height="1536" loading="lazy" alt="{{ alt_text | escape }}">
+{%- endif -%}

@@ -1,0 +1,39 @@
+{% doc %}
+  Displays a photographed shade as a preview button or catalog disclosure.
+  @param {string} section_id - Prefix for the clipping path.
+  @param {number} number - Reference photograph number.
+  @param {string} name - Shade name.
+  @param {string} family - Pattern category.
+  @param {string} note - Description of the visible pattern.
+  @param {string} shape - SVG clipping outline.
+  @param {string} alignment - SVG transform for the original photo.
+  @param {boolean} [disclosure] - Expand the description on the catalog page.
+{% enddoc %}
+
+{%- assign clip_id = section_id | prepend: 'Shade-' | append: '-' | append: number -%}
+{%- assign image_name = number | prepend: 'shade-' | append: '.jpg' -%}
+{%- capture tile -%}
+  <svg viewBox="108 154 800 676" aria-hidden="true" focusable="false">
+    <defs><clipPath id="{{ clip_id }}"><path d="{{ shape }}"></path></clipPath></defs>
+    <g transform="{{ alignment }}" clip-path="url(#{{ clip_id }})">
+      {%- if disclosure -%}
+        <image href="{{ image_name | asset_img_url: '640x' }}" width="1000" height="1000"></image>
+      {%- else -%}
+        <image data-src="{{ image_name | asset_url }}" width="1000" height="1000"></image>
+      {%- endif -%}
+    </g>
+  </svg>
+  <span>{{ name | escape }}</span><small>{{ family | escape }}</small>
+{%- endcapture -%}
+<li>
+  {%- if disclosure -%}
+    <details class="shade-catalog__preview">
+      <summary class="shade-showroom__shade-card">{{ tile }}</summary>
+      <p>{{ note | escape }}</p>
+    </details>
+  {%- else -%}
+    <button type="button" class="shade-showroom__shade-card" data-reference data-title="{{ name | escape }}" data-family="{{ family | escape }}" data-note="{{ note | escape }}">
+      {{ tile }}
+    </button>
+  {%- endif -%}
+</li>

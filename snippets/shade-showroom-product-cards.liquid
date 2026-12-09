@@ -1,0 +1,18 @@
+{% doc %}
+  Lists Shopify products in the showroom catalog or on the homepage.
+  @param {collection} lampshades - Source collection.
+  @param {number} display_limit - Maximum number of cards.
+{% enddoc %}
+
+<ul class="shade-showroom__grid">
+  {%- for shade in lampshades.products limit: display_limit -%}
+    <li>
+      <a class="shade-showroom__shade-card" href="{{ shade.url }}">
+        {%- if shade.featured_image -%}
+          {{ shade.featured_image | image_url: width: 760 | image_tag: widths: '180, 320, 480, 640, 760', sizes: '(max-width: 600px) 45vw, (max-width: 900px) 30vw, 220px', loading: 'lazy', alt: '' }}
+        {%- endif -%}
+        <span>{{ shade.title | escape }}</span><small>{{ shade.price | money }}</small>
+      </a>
+    </li>
+  {%- endfor -%}
+</ul>
