@@ -330,7 +330,24 @@
       {%- render 'cart-drawer' -%}
     {%- endif -%}
 
-    {% sections 'header-group' %}
+    {%- if request.page_type == 'index' -%}
+      {% sections 'header-group' %}
+    {%- else -%}
+      {{ 'shade-showroom.css' | asset_url | stylesheet_tag }}
+      {{ 'shade-studio-pages.css' | asset_url | stylesheet_tag }}
+      {%- style -%}
+        @font-face {
+          font-family: "Shade Studio Instrument";
+          font-weight: 400 600;
+          font-style: normal;
+          font-display: swap;
+          src: url({{ 'shade-instrument-sans.woff2' | asset_url | json }}) format("woff2");
+        }
+      {%- endstyle -%}
+      <div class="section-header header-wrapper">
+        {% render 'shade-studio-navigation', interior: true %}
+      </div>
+    {%- endif -%}
 
     <main
       id="MainContent"

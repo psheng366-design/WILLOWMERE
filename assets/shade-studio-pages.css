@@ -32,23 +32,7 @@
 .shade-studio-page h1 { font-size: clamp(40px, 7vw, 100px); line-height: .99; }
 .shade-studio-page h2 { font-size: clamp(22px, 3vw, 40px); line-height: 1.05; }
 .shade-studio-page :is(a, summary):focus-visible { outline: 2px solid #594733; outline-offset: 3px; }
-.shade-studio-page__nav, .shade-studio-page__intro, .shade-studio-page__content { max-width: 1300px; margin-inline: auto; }
-.shade-studio-page__nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1px 21px;
-  border-bottom: 1px solid var(--studio-line);
-}
-.shade-studio-page__nav a {
-  display: flex;
-  min-height: 44px;
-  align-items: center;
-  color: inherit;
-  font-size: 14px;
-  text-decoration: none;
-}
-.shade-studio-page__nav a:hover, .shade-studio-page__nav a[aria-current] { text-decoration: underline; text-underline-offset: .28em; }
+.shade-studio-page__intro, .shade-studio-page__content { max-width: 1300px; margin-inline: auto; }
 .shade-studio-page__intro { padding-block: clamp(32px, 5vw, 76px) clamp(26px, 4vw, 54px); }
 .shade-studio-page__intro p { max-width: 48ch; font-size: clamp(16px, 1.75vw, 22px); margin-top: 17px; }
 .shade-studio-page .shade-showroom__grid { margin: 0; gap: clamp(9px, 1.55vw, 22px); }
@@ -101,3 +85,17 @@
 @media (max-height: 450px) {
   .shade-showroom__heading { margin-top: 8px; }
 }
+
+.shade-showroom__bar--interior {
+  --u: min(100vw / 1600, 100svh / 900);
+  --ink: #fff2df;
+  --k: 1;
+  --dip: 0;
+  padding-bottom: max(12px, calc(22 * var(--u)));
+  background: linear-gradient(110deg, #674b34, #39271d);
+  font: 16px/1.3 "Shade Studio Instrument", system-ui, sans-serif;
+  letter-spacing: normal;
+}
+.shade-showroom__bar--interior a { text-decoration: none; }
+.shade-showroom__bar--interior a[aria-current] { text-decoration: underline; text-underline-offset: .3em; }
+.shade-showroom__bar--interior a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

@@ -2,36 +2,13 @@
   assign page_kind = section.settings.page_kind
   assign shop_url = routes.all_products_collection_url | append: '?view=shade-catalog'
   assign guide_url = routes.all_products_collection_url | append: '?view=shade-guide'
-  assign studio_url = routes.all_products_collection_url | append: '?view=shade-studio'
   if pages['shade-guide'].template_suffix == 'shade-guide'
     assign guide_url = pages['shade-guide'].url
-  endif
-  if pages['shade-studio'].template_suffix == 'shade-studio'
-    assign studio_url = pages['shade-studio'].url
   endif
   assign shop_collection = collection | default: collections.all
 -%}
 
-{{ 'shade-showroom.css' | asset_url | stylesheet_tag }}
-{{ 'shade-studio-pages.css' | asset_url | stylesheet_tag }}
-{%- style -%}
-  @font-face {
-    font-family: "Shade Studio Instrument";
-    font-weight: 400 600;
-    font-style: normal;
-    font-display: swap;
-    src: url({{ 'shade-instrument-sans.woff2' | asset_url | json }}) format("woff2");
-  }
-{%- endstyle -%}
-
 <div class="shade-studio-page">
-  <nav class="shade-studio-page__nav" aria-label="Shade Studio navigation">
-    <a href="{{ routes.root_url }}">Home</a>
-    <a href="{{ shop_url }}"{% if page_kind == 'catalog' %} aria-current="page"{% endif %}>Shop shades</a>
-    <a href="{{ guide_url }}"{% if page_kind == 'guide' %} aria-current="page"{% endif %}>Shade guide</a>
-    <a href="{{ studio_url }}"{% if page_kind == 'studio' %} aria-current="page"{% endif %}>Our studio</a>
-  </nav>
-
   {%- case page_kind -%}
     {%- when 'catalog' -%}
       <header class="shade-studio-page__intro">

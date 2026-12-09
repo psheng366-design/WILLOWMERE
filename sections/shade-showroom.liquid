@@ -15,7 +15,6 @@
   assign brand_name = section.settings.brand_name | default: shop.name
   assign morning_image = section.settings.morning_image
   assign night_image = section.settings.night_image
-  assign ray_angles = '0,30,60,90,120,150,180,210,240,270,300,330' | split: ','
 -%}
 
 {{ 'shade-showroom.css' | asset_url | stylesheet_tag }}
@@ -49,33 +48,7 @@
   <div class="shade-showroom__layer shade-showroom__ui-scrim" aria-hidden="true"></div>
 
   <div class="shade-showroom__ui">
-    <header class="shade-showroom__bar">
-      <a class="shade-showroom__logo" href="{{ routes.root_url }}">
-        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-          {%- for angle in ray_angles -%}
-            <path d="M18.3 3.5h3.4l.9 8.4h-5.2Z" transform="rotate({{ angle }} 20 20)"></path>
-          {%- endfor -%}
-        </svg>
-        <span>{{ brand_name | escape }}</span>
-      </a>
-      <nav class="shade-showroom__nav" aria-label="Store navigation">
-        <a href="{{ catalog_url }}">Shop shades</a>
-        <a href="{{ guide_url }}">Shade guide</a>
-        <a href="{{ studio_url }}">Our studio</a>
-      </nav>
-      <div class="shade-showroom__side">
-        <a class="shade-showroom__cart" href="{{ routes.search_url }}" aria-label="{{ 'general.search.search' | t }}">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
-            <circle cx="10.5" cy="10.5" r="5.8"></circle><path d="m15 15 4.5 4.5"></path>
-          </svg>
-        </a>
-        <a class="shade-showroom__cart" href="{{ routes.cart_url }}" aria-label="{{ 'templates.cart.cart' | t }}">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M5 8h14l1.5 12h-17L5 8Zm4 1V6a3 3 0 0 1 6 0v3"></path>
-          </svg>
-        </a>
-      </div>
-    </header>
+    {% render 'shade-studio-navigation', brand_name: brand_name, catalog_url: catalog_url, guide_url: guide_url, studio_url: studio_url %}
 
     <h1 class="shade-showroom__heading">
       <span class="shade-showroom__line-one">{{ section.settings.headline_one | escape }}</span>
