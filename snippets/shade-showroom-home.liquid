@@ -35,7 +35,7 @@
       </header>
       {%- if lampshades != blank and lampshades.products_count > 0 -%}
         <shade-product-shelf class="shade-product-shelf">
-          {% render 'shade-showroom-product-cards', lampshades: lampshades, display_limit: 10 %}
+          {% render 'shade-showroom-product-cards', lampshades: lampshades, display_limit: 10, quick_view: true %}
           <div class="shade-product-shelf__controls" hidden>
             <button type="button" data-shelf-step="-1" aria-label="Previous lampshade">←</button>
             <div class="shade-product-shelf__position" aria-live="polite" aria-atomic="true">
@@ -44,6 +44,21 @@
             </div>
             <button type="button" data-shelf-step="1" aria-label="Next lampshade">→</button>
           </div>
+          <dialog class="shade-product-quick" aria-labelledby="ShadeQuickTitle-{{ section_id }}">
+            <div class="shade-product-quick__bar">
+              <form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
+              <span>Shade Studio</span>
+            </div>
+            <div class="shade-product-quick__layout">
+              <div class="shade-product-quick__info">
+                <h2 id="ShadeQuickTitle-{{ section_id }}" data-quick-title></h2>
+                <p data-quick-price></p>
+                <p data-quick-copy hidden></p>
+                <a class="shade-home-content__link" data-quick-link href="{{ catalog_url }}">View product <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="shade-product-quick__media" data-quick-media></div>
+            </div>
+          </dialog>
         </shade-product-shelf>
         <script type="module" src="{{ 'shade-product-shelf.js' | asset_url }}"></script>
       {%- elsif request.design_mode -%}

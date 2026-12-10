@@ -3,9 +3,10 @@ class ShadeProductShelf extends HTMLElement {
     if (this.hasAttribute('data-ready')) return;
 
     const items = [...this.querySelectorAll('.shade-product-grid > li')];
-    if (items.length < 2) return;
+    if (!items.length) return;
 
     const controls = this.querySelector('.shade-product-shelf__controls');
+    const dialog = this.querySelector('.shade-product-quick');
     const position = controls.querySelector('.shade-product-shelf__position');
     const name = position.querySelector('.shade-product-shelf__name');
     const details = position.querySelector('.shade-product-shelf__details');
@@ -47,7 +48,33 @@ class ShadeProductShelf extends HTMLElement {
       const link = event.target.closest('.shade-product-card');
       if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const index = items.indexOf(link.parentElement);
-      if (index === selected) return;
+      if (index === selected) {
+        if (!dialog || typeof dialog.showModal !== 'function') return;
+
+        event.preventDefault();
+        const copy = dialog.querySelector('[data-quick-copy]');
+        const media = dialog.querySelector('[data-quick-media]');
+        const description = items[index].querySelector('[data-quick-description]');
+        const image = link.querySelector('.shade-product-card__media > :first-child');
+        dialog.querySelector('[data-quick-title]').textContent = name.textContent;
+        dialog.querySelector('[data-quick-price]').textContent = [...link.querySelectorAll('.shade-product-card__body small')]
+          .map((label) => label.textContent.trim()).join(' · ');
+        copy.textContent = description?.content.textContent.trim() ?? '';
+        copy.hidden = !copy.textContent;
+        dialog.querySelector('[data-quick-link]').href = link.href;
+        media.replaceChildren();
+        if (image) {
+          const enlarged = image.cloneNode(true);
+          if (enlarged instanceof HTMLImageElement) {
+            enlarged.alt = name.textContent;
+            enlarged.sizes = '(max-width: 749px) 90vw, 55vw';
+            enlarged.loading = 'eager';
+          }
+          media.append(enlarged);
+        }
+        dialog.showModal();
+        return;
+      }
 
       event.preventDefault();
       selected = index;
@@ -56,7 +83,7 @@ class ShadeProductShelf extends HTMLElement {
     }, { signal: listeners.signal });
 
     this.addEventListener('keydown', (event) => {
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      if (dialog?.open || items.length < 2 || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
       event.preventDefault();
       const moveFocus = event.target.matches('.shade-product-card');
       const step = event.key === 'ArrowRight' ? 1 : -1;
@@ -70,6 +97,7 @@ class ShadeProductShelf extends HTMLElement {
     this.resizeObserver = resize;
     this.setAttribute('data-ready', '');
     controls.hidden = false;
+    controls.querySelectorAll('button').forEach((button) => { button.hidden = items.length < 2; });
     update();
   }
 
