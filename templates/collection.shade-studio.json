@@ -13,7 +13,9 @@
       "type": "shade-studio-page",
       "settings": {
         "page_kind": "studio",
-        "tour_video": "shopify://files/videos/jimeng-2026-12-10-9136-生成一条 20 秒的 WILLOWMERE 家居灯罩品牌导览视频。横屏 16_9....mp4"
+        "tour_living": "shopify://files/videos/willowmere-room-1.mp4",
+        "tour_dining": "shopify://files/videos/willowmere-room-2.mp4",
+        "tour_bedroom": "shopify://files/videos/willowmere-room-3.mp4"
       }
     }
   },
