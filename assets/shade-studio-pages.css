@@ -387,3 +387,42 @@
 @media (max-width: 749px) {
   .shade-brand-story { grid-template-columns: 1fr; }
 }
+
+
+.shade-room-gallery { display: block; }
+.shade-room-gallery figure[hidden] { display: none; }
+.shade-room-gallery figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.shade-room-gallery__controls:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px clamp(16px, 4vw, 58px);
+  padding: 6px var(--lighting-gutter) 10px;
+}
+.shade-room-gallery__controls button {
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #42352a;
+  font: inherit;
+  cursor: pointer;
+}
+.shade-room-gallery__controls button[aria-pressed="true"] {
+  border-bottom-color: #4b614b;
+  color: #324630;
+  font-weight: 600;
+}
+.shade-room-gallery__controls button:focus-visible { outline: 2px solid #4b614b; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .shade-room-gallery figure:not([hidden]) { animation: shade-room-enter .4s ease both; }
+}
+@keyframes shade-room-enter {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}

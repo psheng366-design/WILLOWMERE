@@ -54,26 +54,28 @@
         <h1>A little closer to nature</h1>
         <p>WILLOWMERE began with a simple idea: the shapes and changing light we notice outdoors can make the rooms we live in feel more like home.</p>
       </header>
-      <div class="shade-studio-page__content shade-studio-page__rooms">
-        <figure>
+      <shade-room-gallery class="shade-room-gallery" aria-label="Lighting in different rooms">
+        <div class="shade-room-gallery__controls" role="group" aria-label="Choose a room" hidden>
+          <button type="button" data-room="living" aria-pressed="true">Living room</button>
+          <button type="button" data-room="dining" aria-pressed="false">Dining room</button>
+          <button type="button" data-room="bedroom" aria-pressed="false">Bedroom</button>
+        </div>
+        <figure data-room-photo="living">
           {% render 'shade-studio-image',
             photo: section.settings.morning_image,
             asset_name: 'showroom-morning.jpg',
-            alt_text: 'The shade collection in a room lit by daylight',
-            image_sizes: '(max-width: 749px) 100vw, 50vw'
+            alt_text: 'Daylight falling across a living space with botanical and perforated lampshades',
+            image_sizes: '100vw'
           %}
-          <figcaption>In daylight</figcaption>
         </figure>
-        <figure>
-          {% render 'shade-studio-image',
-            photo: section.settings.night_image,
-            asset_name: 'showroom-night.jpg',
-            alt_text: 'The same room at night with the lamps lit',
-            image_sizes: '(max-width: 749px) 100vw, 50vw'
-          %}
-          <figcaption>After dark</figcaption>
+        <figure data-room-photo="dining" hidden>
+          <img src="{{ 'studio-life-dining.jpg' | asset_img_url: '1440x' }}" width="1448" height="1086" loading="lazy" alt="A lit floral pendant above a dinner table">
         </figure>
-      </div>
+        <figure data-room-photo="bedroom" hidden>
+          <img src="{{ 'studio-life-bedside.jpg' | asset_img_url: '1440x' }}" width="1448" height="1086" loading="lazy" alt="A warm geometric lampshade beside a bed">
+        </figure>
+      </shade-room-gallery>
+      <script type="module" src="{{ 'shade-room-gallery.js' | asset_url }}"></script>
       <section class="shade-brand-story" aria-labelledby="ShadePhilosophy-{{ section.id }}">
         <header>
           <h2 id="ShadePhilosophy-{{ section.id }}">From leaf to light</h2>
