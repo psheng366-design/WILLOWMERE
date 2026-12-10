@@ -49,36 +49,52 @@
         <a class="shade-home-content__link" href="{{ shop_url }}">Browse the shades <span aria-hidden="true">↗</span></a>
       </div>
     {%- when 'studio' -%}
-      <header class="shade-studio-page__intro">
-        <span class="shade-brand-story__name">WILLOWMERE</span>
-        <h1>A little closer to nature</h1>
-        <p>WILLOWMERE began with a simple idea: the shapes and changing light we notice outdoors can make the rooms we live in feel more like home.</p>
-      </header>
-      <shade-room-gallery class="shade-room-gallery" aria-label="Lighting in different rooms">
-        <div class="shade-room-gallery__controls" role="group" aria-label="Choose a room" hidden>
-          <button type="button" data-room="living" aria-pressed="true">Living room</button>
-          <button type="button" data-room="dining" aria-pressed="false">Dining room</button>
-          <button type="button" data-room="bedroom" aria-pressed="false">Bedroom</button>
+      <shade-room-gallery class="shade-room-gallery" aria-label="Explore WILLOWMERE lighting">
+        <div class="shade-room-gallery__stage">
+          <figure data-room-photo="living">
+            {% render 'shade-studio-image',
+              photo: section.settings.morning_image,
+              asset_name: 'showroom-morning.jpg',
+              alt_text: 'Daylight falling across a room with botanical and perforated lampshades',
+              image_sizes: '100vw'
+            %}
+          </figure>
+          <figure data-room-photo="dining" hidden>
+            <img src="{{ 'studio-life-dining.jpg' | asset_img_url: '1440x' }}" width="1448" height="1086" decoding="async" alt="A lit floral pendant above a dinner table">
+          </figure>
+          <figure data-room-photo="bedroom" hidden>
+            <img src="{{ 'studio-life-bedside.jpg' | asset_img_url: '1440x' }}" width="1448" height="1086" decoding="async" alt="A warm geometric lampshade beside a bed">
+          </figure>
         </div>
-        <figure data-room-photo="living">
-          {% render 'shade-studio-image',
-            photo: section.settings.morning_image,
-            asset_name: 'showroom-morning.jpg',
-            alt_text: 'Daylight falling across a living space with botanical and perforated lampshades',
-            image_sizes: '100vw'
-          %}
-        </figure>
-        <figure data-room-photo="dining" hidden>
-          <img src="{{ 'studio-life-dining.jpg' | asset_img_url: '1440x' }}" width="1448" height="1086" loading="lazy" alt="A lit floral pendant above a dinner table">
-        </figure>
-        <figure data-room-photo="bedroom" hidden>
-          <img src="{{ 'studio-life-bedside.jpg' | asset_img_url: '1440x' }}" width="1448" height="1086" loading="lazy" alt="A warm geometric lampshade beside a bed">
-        </figure>
+        <div class="shade-room-gallery__heading">
+          <span class="shade-brand-story__name">WILLOWMERE</span>
+          <h1>A little closer to nature</h1>
+        </div>
+        <div class="shade-room-gallery__controls" role="group" aria-label="Choose a room" hidden>
+          <button type="button" data-room="living" aria-pressed="true" aria-controls="LivingLight-{{ section.id }}"><span aria-hidden="true"></span>Living room</button>
+          <button type="button" data-room="dining" aria-pressed="false" aria-controls="DiningLight-{{ section.id }}"><span aria-hidden="true"></span>Dining room</button>
+          <button type="button" data-room="bedroom" aria-pressed="false" aria-controls="BedroomLight-{{ section.id }}"><span aria-hidden="true"></span>Bedroom</button>
+        </div>
+        <div class="shade-room-gallery__panel" aria-live="polite">
+          <div id="LivingLight-{{ section.id }}" data-room-copy="living">
+            <h2>Soft light for everyday living</h2>
+            <p>Botanical prints bring the detail of leaves and stems into the room. In daylight, their colours sit naturally beside wood, woven textures and linen.</p>
+          </div>
+          <div id="DiningLight-{{ section.id }}" data-room-copy="dining" hidden>
+            <h2>Gather around the table</h2>
+            <p>A perforated pendant brings light to the table while tiny points of light pick out the pattern on the shade.</p>
+          </div>
+          <div id="BedroomLight-{{ section.id }}" data-room-copy="bedroom" hidden>
+            <h2>The last light of the day</h2>
+            <p>A warm bedside lamp softens the room after dark and keeps enough light close by for a few pages of a book.</p>
+          </div>
+        </div>
       </shade-room-gallery>
       <script type="module" src="{{ 'shade-room-gallery.js' | asset_url }}"></script>
       <section class="shade-brand-story" aria-labelledby="ShadePhilosophy-{{ section.id }}">
         <header>
           <h2 id="ShadePhilosophy-{{ section.id }}">From leaf to light</h2>
+          <p>WILLOWMERE began with a simple idea: the shapes and changing light we notice outdoors can make the rooms we live in feel more like home.</p>
           <p>Fern fronds, thistle heads and the small patterns you notice on a walk are the starting point for our shades. A simple drum shape gives those details room to stand out beside the things you already live with.</p>
         </header>
         <div class="shade-brand-story__principle">
