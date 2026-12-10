@@ -1,0 +1,75 @@
+class ShadeProductShelf extends HTMLElement {
+  connectedCallback() {
+    if (this.hasAttribute('data-ready')) return;
+
+    const items = [...this.querySelectorAll('.shade-product-grid > li')];
+    if (items.length < 2) return;
+
+    const controls = this.querySelector('.shade-product-shelf__controls');
+    const position = controls.querySelector('.shade-product-shelf__position');
+    const compact = window.matchMedia('(max-width: 749px)');
+    const listeners = new AbortController();
+    this.listeners = listeners;
+    let selected = Math.floor(items.length / 2);
+
+    const update = () => {
+      const limit = compact.matches ? 2 : 4;
+      items.forEach((item, index) => {
+        const offset = index - selected;
+        const distance = Math.abs(offset);
+        item.style.setProperty('--shelf-offset', offset);
+        item.style.setProperty('--shelf-depth', distance);
+        item.style.zIndex = items.length - distance;
+        item.hidden = distance > limit;
+        item.toggleAttribute('data-selected', offset === 0);
+        item.querySelector('a').tabIndex = offset === 0 ? 0 : -1;
+      });
+      const title = items[selected].querySelector('.shade-product-card__body > span').textContent;
+      position.textContent = title + ' · ' + (selected + 1) + ' / ' + items.length;
+    };
+
+    this.addEventListener('click', (event) => {
+      const step = event.target.closest('[data-shelf-step]');
+      if (step) {
+        selected = (selected + Number(step.dataset.shelfStep) + items.length) % items.length;
+        update();
+        return;
+      }
+
+      const link = event.target.closest('.shade-product-card');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const index = items.indexOf(link.parentElement);
+      if (index === selected) return;
+
+      event.preventDefault();
+      selected = index;
+      update();
+      link.focus({ preventScroll: true });
+    }, { signal: listeners.signal });
+
+    this.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const moveFocus = event.target.matches('.shade-product-card');
+      const step = event.key === 'ArrowRight' ? 1 : -1;
+      selected = (selected + step + items.length) % items.length;
+      update();
+      if (moveFocus) items[selected].querySelector('a').focus({ preventScroll: true });
+    }, { signal: listeners.signal });
+
+    const resize = new ResizeObserver(update);
+    resize.observe(this);
+    this.resizeObserver = resize;
+    this.setAttribute('data-ready', '');
+    controls.hidden = false;
+    update();
+  }
+
+  disconnectedCallback() {
+    this.resizeObserver?.disconnect();
+    this.listeners?.abort();
+    this.removeAttribute('data-ready');
+  }
+}
+
+customElements.define('shade-product-shelf', ShadeProductShelf);

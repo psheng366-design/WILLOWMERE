@@ -10,7 +10,6 @@
   @param {image} [night_image] - Nighttime showroom photo.
 {% enddoc %}
 
-{%- assign preview_id = section_id | append: '-home' -%}
 <div class="shade-home-content" data-showroom-home>
   <section class="shade-spread shade-spread--night" aria-labelledby="ShadeFeatureTitle-{{ section_id }}">
     <div class="shade-spread__photo">
@@ -28,17 +27,27 @@
     </div>
   </section>
 
-  <section class="shade-home-content__collection" aria-labelledby="ShadeCatalogTitle-{{ section_id }}">
-    <header class="shade-home-content__header">
-      <h2 id="ShadeCatalogTitle-{{ section_id }}">{{ category | default: 'Drum lampshade collection' | escape }}</h2>
-      <a class="shade-home-content__link" href="{{ catalog_url }}">View all shades <span aria-hidden="true">↗</span></a>
-    </header>
-    {%- if lampshades != blank and lampshades.products_count > 0 -%}
-      {% render 'shade-showroom-product-cards', lampshades: lampshades, display_limit: 10 %}
-    {%- else -%}
-      {% render 'shade-showroom-reference-cards', section_id: preview_id %}
-    {%- endif -%}
-  </section>
+  {%- if request.design_mode or lampshades.products_count > 0 -%}
+    <section class="shade-home-content__collection" aria-labelledby="ShadeCatalogTitle-{{ section_id }}">
+      <header class="shade-home-content__header">
+        <h2 id="ShadeCatalogTitle-{{ section_id }}">{{ category | default: 'Drum lampshade collection' | escape }}</h2>
+        <a class="shade-home-content__link" href="{{ catalog_url }}">View all shades <span aria-hidden="true">↗</span></a>
+      </header>
+      {%- if lampshades != blank and lampshades.products_count > 0 -%}
+        <shade-product-shelf class="shade-product-shelf">
+          {% render 'shade-showroom-product-cards', lampshades: lampshades, display_limit: 10 %}
+          <div class="shade-product-shelf__controls" hidden>
+            <button type="button" data-shelf-step="-1" aria-label="Previous lampshade">←</button>
+            <div class="shade-product-shelf__position" aria-live="polite" aria-atomic="true"></div>
+            <button type="button" data-shelf-step="1" aria-label="Next lampshade">→</button>
+          </div>
+        </shade-product-shelf>
+        <script type="module" src="{{ 'shade-product-shelf.js' | asset_url }}"></script>
+      {%- elsif request.design_mode -%}
+        <p>Select a collection with products published to the Online Store to show product cards here.</p>
+      {%- endif -%}
+    </section>
+  {%- endif -%}
 
   <section class="shade-spread shade-spread--guide" aria-labelledby="ShadeGuideFeatureTitle-{{ section_id }}">
     <div class="shade-spread__photo">
