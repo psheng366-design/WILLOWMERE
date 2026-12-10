@@ -8,8 +8,13 @@ class ShadeRoomGallery extends HTMLElement {
     const chapters = [...controls.querySelectorAll('[data-time]')];
     const panels = [...this.querySelectorAll('[data-room-copy]')];
     const stills = [...this.querySelectorAll('[data-tour-still]')];
+    const first = chapters[0];
+    const last = chapters.at(-1);
+    const chapterTime = (chapter) => Number(chapter.dataset.time);
     let active;
     let requestedChapter;
+    let passedTime = 0;
+    let holdTimer;
 
     const showChapter = (chapter) => {
       if (!chapter || chapter === active) return;
@@ -23,18 +28,50 @@ class ShadeRoomGallery extends HTMLElement {
     };
 
     const nearestChapter = () => chapters.reduce((nearest, chapter) =>
-      Math.abs(Number(chapter.dataset.time) - video.currentTime) <
-      Math.abs(Number(nearest.dataset.time) - video.currentTime) ? chapter : nearest
-    , chapters[0]);
+      Math.abs(chapterTime(chapter) - video.currentTime) <
+      Math.abs(chapterTime(nearest) - video.currentTime) ? chapter : nearest
+    , first);
+
+    const clearHold = () => {
+      window.clearTimeout(holdTimer);
+      holdTimer = undefined;
+    };
+
+    const updatePlay = () => {
+      if (holdTimer !== undefined) {
+        play.textContent = 'Continue now';
+      } else if (video.ended || requestedChapter === last) {
+        play.textContent = 'Replay the tour';
+      } else {
+        play.textContent = video.paused ? 'Play the tour' : 'Pause';
+      }
+    };
+
+    const start = async () => {
+      clearHold();
+      if (video.ended || requestedChapter === last) video.currentTime = 0;
+      requestedChapter = undefined;
+      passedTime = video.currentTime;
+      video.playbackRate = video.defaultPlaybackRate;
+      try {
+        await video.play();
+      } catch {
+        showStill();
+        video.controls = true;
+        updatePlay();
+      }
+    };
 
     const seek = (chapter) => {
+      clearHold();
       requestedChapter = chapter;
       video.pause();
       showChapter(chapter);
       showStill(chapter);
       if (video.readyState >= 1) {
-        video.currentTime = Math.min(Number(chapter.dataset.time), video.duration);
+        video.currentTime = Math.min(chapterTime(chapter), video.duration);
       }
+      updatePlay();
     };
 
     controls.addEventListener('click', (event) => {
@@ -45,13 +82,18 @@ class ShadeRoomGallery extends HTMLElement {
       if (requestedChapter) seek(requestedChapter);
     });
     video.addEventListener('timeupdate', () => {
-      if (requestedChapter) return;
-      const chapter = chapters.findLast((button) => Number(button.dataset.time) <= video.currentTime);
-      showChapter(chapter);
+      if (video.paused || requestedChapter || holdTimer !== undefined) return;
+      const chapter = chapters.find((button) =>
+        chapterTime(button) > passedTime && chapterTime(button) <= video.currentTime
+      );
+      if (!chapter) return;
+
+      seek(chapter);
+      if (chapter !== last) {
+        holdTimer = window.setTimeout(start, 2500);
+        updatePlay();
+      }
     });
-    const updatePlay = () => {
-      play.textContent = video.ended ? 'Replay the tour' : video.paused ? 'Play the tour' : 'Pause';
-    };
     video.addEventListener('playing', () => showStill());
     video.addEventListener('pause', () => {
       const chapter = requestedChapter ?? nearestChapter();
@@ -60,38 +102,38 @@ class ShadeRoomGallery extends HTMLElement {
       updatePlay();
     });
     video.addEventListener('ended', () => {
-      const chapter = chapters.at(-1);
-      showChapter(chapter);
-      showStill(chapter);
+      clearHold();
+      showChapter(last);
+      showStill(last);
       updatePlay();
     });
     video.addEventListener('play', updatePlay);
-    play.addEventListener('click', async () => {
-      if (!video.paused) {
+    play.addEventListener('click', () => {
+      if (video.paused) {
+        void start();
+      } else {
         video.pause();
-        return;
-      }
-      requestedChapter = undefined;
-      if (video.ended || video.currentTime >= video.duration - .65) video.currentTime = 0;
-      try {
-        await video.play();
-      } catch {
-        showStill();
-        video.controls = true;
       }
     });
     video.addEventListener('error', () => {
+      clearHold();
       video.controls = true;
       play.hidden = true;
       controls.hidden = true;
     }, { capture: true });
-    showChapter(chapters[0]);
-    showStill(chapters[0]);
-    video.playbackRate = 1.5;
+    this.clearHold = clearHold;
+    showChapter(first);
+    showStill(first);
+    video.defaultPlaybackRate = 2.5;
+    video.playbackRate = video.defaultPlaybackRate;
     stills.slice(1).forEach((still) => { void still.decode().catch(() => {}); });
     video.controls = false;
     controls.hidden = false;
     play.hidden = false;
+  }
+
+  disconnectedCallback() {
+    this.clearHold?.();
   }
 }
 
