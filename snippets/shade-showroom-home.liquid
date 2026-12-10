@@ -38,7 +38,10 @@
           {% render 'shade-showroom-product-cards', lampshades: lampshades, display_limit: 10 %}
           <div class="shade-product-shelf__controls" hidden>
             <button type="button" data-shelf-step="-1" aria-label="Previous lampshade">←</button>
-            <div class="shade-product-shelf__position" aria-live="polite" aria-atomic="true"></div>
+            <div class="shade-product-shelf__position" aria-live="polite" aria-atomic="true">
+              <span class="shade-product-shelf__name"></span>
+              <span class="shade-product-shelf__details"></span>
+            </div>
             <button type="button" data-shelf-step="1" aria-label="Next lampshade">→</button>
           </div>
         </shade-product-shelf>

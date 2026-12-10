@@ -7,6 +7,8 @@ class ShadeProductShelf extends HTMLElement {
 
     const controls = this.querySelector('.shade-product-shelf__controls');
     const position = controls.querySelector('.shade-product-shelf__position');
+    const name = position.querySelector('.shade-product-shelf__name');
+    const details = position.querySelector('.shade-product-shelf__details');
     const compact = window.matchMedia('(max-width: 749px)');
     const listeners = new AbortController();
     this.listeners = listeners;
@@ -15,17 +17,22 @@ class ShadeProductShelf extends HTMLElement {
     const update = () => {
       const limit = compact.matches ? 2 : 4;
       items.forEach((item, index) => {
-        const offset = index - selected;
+        let offset = index - selected;
+        if (offset > items.length / 2) offset -= items.length;
+        if (offset < -items.length / 2) offset += items.length;
         const distance = Math.abs(offset);
         item.style.setProperty('--shelf-offset', offset);
         item.style.setProperty('--shelf-depth', distance);
+        item.style.setProperty('--shelf-side', Math.sign(offset));
         item.style.zIndex = items.length - distance;
         item.hidden = distance > limit;
         item.toggleAttribute('data-selected', offset === 0);
         item.querySelector('a').tabIndex = offset === 0 ? 0 : -1;
       });
-      const title = items[selected].querySelector('.shade-product-card__body > span').textContent;
-      position.textContent = title + ' · ' + (selected + 1) + ' / ' + items.length;
+      const body = items[selected].querySelector('.shade-product-card__body');
+      name.textContent = body.querySelector(':scope > span').textContent;
+      const status = [...body.querySelectorAll('small')].map((label) => label.textContent.trim());
+      details.textContent = [...status, (selected + 1) + ' / ' + items.length].join(' · ');
     };
 
     this.addEventListener('click', (event) => {
