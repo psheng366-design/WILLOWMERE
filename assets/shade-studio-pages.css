@@ -550,18 +550,24 @@ body:has(.shade-studio-page--lighting) .shade-showroom__bar--interior {
 }
 .shade-room-gallery__heading h1 { font-size: clamp(26px, 3.2vw, 61px); }
 .shade-room-gallery__controls:not([hidden]) {
-  grid-area: 2 / 1;
-  justify-self: stretch;
-  justify-content: center;
-  padding: 10px var(--lighting-gutter);
-  background: #f0e8db;
-  color: #38281e;
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: start;
+  padding: clamp(76px, 7vw, 110px) var(--lighting-gutter) 0;
+  pointer-events: none;
 }
-.shade-room-gallery__controls button {
-  border-color: #a58c76;
-  background: transparent;
+.shade-room-gallery__controls button { pointer-events: auto; }
+@media (max-width: 820px) {
+  .shade-room-gallery__controls:not([hidden]) {
+    padding-top: 96px;
+    gap: 5px;
+  }
+  .shade-room-gallery__controls button {
+    min-height: 32px;
+    padding: 3px 8px;
+    font-size: 12px;
+  }
 }
-.shade-room-gallery__controls button:focus-visible { outline-color: #38281e; }
 .shade-room-gallery__panel {
   width: min(30%, 348px);
   padding: clamp(12px, 1.5vw, 23px);
