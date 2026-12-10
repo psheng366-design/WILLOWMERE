@@ -8,7 +8,7 @@
   assign shop_collection = collection | default: collections.all
 -%}
 
-<div class="shade-studio-page">
+<div class="shade-studio-page{% if page_kind == 'studio' %} shade-studio-page--lighting{% endif %}">
   {%- case page_kind -%}
     {%- when 'catalog' -%}
       <header class="shade-studio-page__intro">

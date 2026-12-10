@@ -318,3 +318,29 @@
 @media (prefers-reduced-motion: reduce) {
   .shade-product-quick[open] { animation: none; }
 }
+
+
+.shade-studio-page--lighting {
+  --lighting-gutter: clamp(16px, 2.25vw, 42px);
+  padding: 0 0 clamp(28px, 4vw, 64px);
+}
+.shade-studio-page--lighting :is(.shade-studio-page__intro, .shade-studio-page__content) {
+  max-width: none;
+}
+.shade-studio-page--lighting .shade-studio-page__intro {
+  padding: clamp(26px, 3.4vw, 62px) var(--lighting-gutter) clamp(20px, 2.3vw, 38px);
+}
+.shade-studio-page--lighting .shade-studio-page__rooms {
+  gap: clamp(6px, .8vw, 14px);
+}
+.shade-studio-page--lighting .shade-studio-page__rooms img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+}
+.shade-studio-page--lighting :is(.shade-studio-page__rooms figcaption, .shade-studio-life__heading, .shade-studio-page__actions) {
+  padding-inline: var(--lighting-gutter);
+}
+.shade-studio-page--lighting .shade-studio-life {
+  margin-block-start: clamp(34px, 4vw, 68px);
+}
