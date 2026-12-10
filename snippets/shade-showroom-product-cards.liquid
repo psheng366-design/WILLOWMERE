@@ -2,7 +2,6 @@
   Lists Shopify products in the showroom catalog or on the homepage.
   @param {collection} lampshades - Source collection.
   @param {number} display_limit - Maximum number of cards.
-  @param {boolean} [quick_view] - Include the product description for the showroom quick view.
 {% enddoc %}
 
 <ul class="shade-showroom__grid shade-product-grid" role="list">
@@ -26,9 +25,6 @@
           <span class="shade-product-card__action">View product <span aria-hidden="true">↗</span></span>
         </div>
       </a>
-      {%- if quick_view -%}
-        <template data-quick-description>{{ shade.description | strip_html | strip | truncatewords: 55 | escape }}</template>
-      {%- endif -%}
     </li>
   {%- endfor -%}
 </ul>

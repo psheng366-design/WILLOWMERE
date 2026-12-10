@@ -6,7 +6,6 @@ class ShadeProductShelf extends HTMLElement {
     if (!items.length) return;
 
     const controls = this.querySelector('.shade-product-shelf__controls');
-    const dialog = this.querySelector('.shade-product-quick');
     const position = controls.querySelector('.shade-product-shelf__position');
     const name = position.querySelector('.shade-product-shelf__name');
     const details = position.querySelector('.shade-product-shelf__details');
@@ -29,7 +28,7 @@ class ShadeProductShelf extends HTMLElement {
         item.style.zIndex = items.length - distance;
         item.hidden = distance > limit;
         item.toggleAttribute('data-selected', offset === 0);
-        item.querySelector('a').tabIndex = offset === 0 ? 0 : -1;
+        item.querySelector('a').tabIndex = item.hidden ? -1 : 0;
       });
       const body = items[selected].querySelector('.shade-product-card__body');
       name.textContent = body.querySelector(':scope > span').textContent;
@@ -39,51 +38,13 @@ class ShadeProductShelf extends HTMLElement {
 
     this.addEventListener('click', (event) => {
       const step = event.target.closest('[data-shelf-step]');
-      if (step) {
-        selected = (selected + Number(step.dataset.shelfStep) + items.length) % items.length;
-        update();
-        return;
-      }
-
-      const link = event.target.closest('.shade-product-card');
-      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const index = items.indexOf(link.parentElement);
-      if (index === selected) {
-        if (!dialog || typeof dialog.showModal !== 'function') return;
-
-        event.preventDefault();
-        const copy = dialog.querySelector('[data-quick-copy]');
-        const media = dialog.querySelector('[data-quick-media]');
-        const description = items[index].querySelector('[data-quick-description]');
-        const image = link.querySelector('.shade-product-card__media > :first-child');
-        dialog.querySelector('[data-quick-title]').textContent = name.textContent;
-        dialog.querySelector('[data-quick-price]').textContent = [...link.querySelectorAll('.shade-product-card__body small')]
-          .map((label) => label.textContent.trim()).join(' · ');
-        copy.textContent = description?.content.textContent.trim() ?? '';
-        copy.hidden = !copy.textContent;
-        dialog.querySelector('[data-quick-link]').href = link.href;
-        media.replaceChildren();
-        if (image) {
-          const enlarged = image.cloneNode(true);
-          if (enlarged instanceof HTMLImageElement) {
-            enlarged.alt = name.textContent;
-            enlarged.sizes = '(max-width: 749px) 90vw, 55vw';
-            enlarged.loading = 'eager';
-          }
-          media.append(enlarged);
-        }
-        dialog.showModal();
-        return;
-      }
-
-      event.preventDefault();
-      selected = index;
+      if (!step) return;
+      selected = (selected + Number(step.dataset.shelfStep) + items.length) % items.length;
       update();
-      link.focus({ preventScroll: true });
     }, { signal: listeners.signal });
 
     this.addEventListener('keydown', (event) => {
-      if (dialog?.open || items.length < 2 || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+      if (items.length < 2 || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
       event.preventDefault();
       const moveFocus = event.target.matches('.shade-product-card');
       const step = event.key === 'ArrowRight' ? 1 : -1;
