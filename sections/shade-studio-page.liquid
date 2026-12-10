@@ -61,10 +61,26 @@
             data-bedroom-src="{{ bedroom_clip.url | escape }}"
             aria-label="WILLOWMERE home lighting tour">
           </video>
-          <img class="shade-room-gallery__still" data-tour-still="arrival" src="{{ 'willowmere-tour-arrival.png' | asset_url }}" width="1672" height="941" alt="Garden path and oak front door" decoding="async">
-          <img class="shade-room-gallery__still" data-tour-still="living" src="{{ 'willowmere-tour-living.png' | asset_url }}" width="1672" height="941" alt="Botanical lampshade in the living room" decoding="async" hidden>
-          <img class="shade-room-gallery__still" data-tour-still="dining" src="{{ 'willowmere-tour-dining.png' | asset_url }}" width="1672" height="941" alt="Perforated pendant over the dining table" decoding="async" hidden>
-          <img class="shade-room-gallery__still" data-tour-still="bedroom" src="{{ 'willowmere-tour-bedroom.png' | asset_url }}" width="1672" height="941" alt="Warm bedside lamp in the bedroom" decoding="async" hidden>
+          {%- if section.settings.tour_still_arrival != blank -%}
+            <img class="shade-room-gallery__still" data-tour-still="arrival" src="{{ section.settings.tour_still_arrival | image_url: width: 1920 }}" width="{{ section.settings.tour_still_arrival.width }}" height="{{ section.settings.tour_still_arrival.height }}" alt="{{ section.settings.tour_still_arrival.alt | default: 'Garden path and oak front door' | escape }}" decoding="async">
+          {%- else -%}
+            <img class="shade-room-gallery__still" data-tour-still="arrival" src="{{ 'willowmere-tour-arrival.png' | asset_url }}" width="1672" height="941" alt="Garden path and oak front door" decoding="async">
+          {%- endif -%}
+          {%- if section.settings.tour_still_living != blank -%}
+            <img class="shade-room-gallery__still" data-tour-still="living" src="{{ section.settings.tour_still_living | image_url: width: 1920 }}" width="{{ section.settings.tour_still_living.width }}" height="{{ section.settings.tour_still_living.height }}" alt="{{ section.settings.tour_still_living.alt | default: 'Botanical lampshade in the living room' | escape }}" decoding="async" hidden>
+          {%- else -%}
+            <img class="shade-room-gallery__still" data-tour-still="living" src="{{ 'willowmere-tour-living.png' | asset_url }}" width="1672" height="941" alt="Botanical lampshade in the living room" decoding="async" hidden>
+          {%- endif -%}
+          {%- if section.settings.tour_still_dining != blank -%}
+            <img class="shade-room-gallery__still" data-tour-still="dining" src="{{ section.settings.tour_still_dining | image_url: width: 1920 }}" width="{{ section.settings.tour_still_dining.width }}" height="{{ section.settings.tour_still_dining.height }}" alt="{{ section.settings.tour_still_dining.alt | default: 'Perforated pendant over the dining table' | escape }}" decoding="async" hidden>
+          {%- else -%}
+            <img class="shade-room-gallery__still" data-tour-still="dining" src="{{ 'willowmere-tour-dining.png' | asset_url }}" width="1672" height="941" alt="Perforated pendant over the dining table" decoding="async" hidden>
+          {%- endif -%}
+          {%- if section.settings.tour_still_bedroom != blank -%}
+            <img class="shade-room-gallery__still" data-tour-still="bedroom" src="{{ section.settings.tour_still_bedroom | image_url: width: 1920 }}" width="{{ section.settings.tour_still_bedroom.width }}" height="{{ section.settings.tour_still_bedroom.height }}" alt="{{ section.settings.tour_still_bedroom.alt | default: 'Warm bedside lamp in the bedroom' | escape }}" decoding="async" hidden>
+          {%- else -%}
+            <img class="shade-room-gallery__still" data-tour-still="bedroom" src="{{ 'willowmere-tour-bedroom.png' | asset_url }}" width="1672" height="941" alt="Warm bedside lamp in the bedroom" decoding="async" hidden>
+          {%- endif -%}
         </div>
         <div class="shade-room-gallery__heading">
           <span class="shade-brand-story__name">WILLOWMERE</span>
@@ -153,6 +169,10 @@
       ],
       "default": "catalog"
     },
+    { "type": "image_picker", "id": "tour_still_arrival", "label": "Entrance still image" },
+    { "type": "image_picker", "id": "tour_still_living", "label": "Living room still image" },
+    { "type": "image_picker", "id": "tour_still_dining", "label": "Dining room still image" },
+    { "type": "image_picker", "id": "tour_still_bedroom", "label": "Bedroom still image" },
     { "type": "video", "id": "tour_living", "label": "1. Entrance to living room" },
     { "type": "video", "id": "tour_dining", "label": "2. Living room to dining room" },
     { "type": "video", "id": "tour_bedroom", "label": "3. Dining room to bedroom" },
