@@ -358,3 +358,32 @@
     grid-row: 1;
   }
 }
+
+
+.shade-brand-story__name {
+  display: block;
+  margin-bottom: 14px;
+  color: #4b614b;
+  font-weight: 600;
+  letter-spacing: .2em;
+}
+.shade-brand-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(22px, 7vw, 116px);
+  margin-top: clamp(30px, 4vw, 70px);
+  padding: clamp(26px, 5vw, 74px) var(--lighting-gutter);
+  background: #e8eadd;
+  color: #293b2b;
+}
+.shade-brand-story h3 {
+  margin: 0 0 12px;
+  color: inherit;
+  font: 500 clamp(22px, 3vw, 44px)/1.08 "Shade Studio Instrument", system-ui, sans-serif;
+  letter-spacing: -.035em;
+}
+.shade-brand-story p { max-width: 55ch; margin-top: 15px; font-size: clamp(16px, 1.5vw, 21px); }
+@media (max-width: 749px) {
+  .shade-brand-story { grid-template-columns: 1fr; }
+}

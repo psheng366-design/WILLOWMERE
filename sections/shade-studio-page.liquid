@@ -50,8 +50,9 @@
       </div>
     {%- when 'studio' -%}
       <header class="shade-studio-page__intro">
-        <h1>Lighting at home</h1>
-        <p>One room, seen in natural daylight and under the warm light of pendant and table lamps.</p>
+        <span class="shade-brand-story__name">WILLOWMERE</span>
+        <h1>A little closer to nature</h1>
+        <p>WILLOWMERE began with a simple idea: the shapes and changing light we notice outdoors can make the rooms we live in feel more like home.</p>
       </header>
       <div class="shade-studio-page__content shade-studio-page__rooms">
         <figure>
@@ -59,7 +60,7 @@
             photo: section.settings.morning_image,
             asset_name: 'showroom-morning.jpg',
             alt_text: 'The shade collection in a room lit by daylight',
-            image_sizes: '(max-width: 749px) 100vw, 47vw'
+            image_sizes: '(max-width: 749px) 100vw, 50vw'
           %}
           <figcaption>In daylight</figcaption>
         </figure>
@@ -68,11 +69,21 @@
             photo: section.settings.night_image,
             asset_name: 'showroom-night.jpg',
             alt_text: 'The same room at night with the lamps lit',
-            image_sizes: '(max-width: 749px) 100vw, 47vw'
+            image_sizes: '(max-width: 749px) 100vw, 50vw'
           %}
           <figcaption>After dark</figcaption>
         </figure>
       </div>
+      <section class="shade-brand-story" aria-labelledby="ShadePhilosophy-{{ section.id }}">
+        <header>
+          <h2 id="ShadePhilosophy-{{ section.id }}">From leaf to light</h2>
+          <p>Fern fronds, thistle heads and the small patterns you notice on a walk are the starting point for our shades. A simple drum shape gives those details room to stand out beside the things you already live with.</p>
+        </header>
+        <div class="shade-brand-story__principle">
+          <h3>Designed for both sides of the day</h3>
+          <p>In daylight, you see the print and the surface of the shade. After dark, warm light brings fabrics and cutwork to life. We design for both moments, and for the rooms you spend them in.</p>
+        </div>
+      </section>
       <section class="shade-studio-page__content shade-studio-life" aria-labelledby="StudioLife-{{ section.id }}">
         <header class="shade-studio-life__heading">
           <h2 id="StudioLife-{{ section.id }}">Lampshades in everyday rooms</h2>
@@ -120,7 +131,7 @@
       "options": [
         { "value": "catalog", "label": "Shop shades" },
         { "value": "guide", "label": "Shade guide" },
-        { "value": "studio", "label": "Lighting at home" }
+        { "value": "studio", "label": "Our story" }
       ],
       "default": "catalog"
     },

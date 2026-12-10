@@ -1,4 +1,7 @@
 {%- liquid
+  if brand_name == blank or brand_name == 'Shade Studio'
+    assign brand_name = 'WILLOWMERE'
+  endif
   assign ray_angles = '0,30,60,90,120,150,180,210,240,270,300,330' | split: ','
   assign active_page = template.suffix
   if active_page == 'shade-catalog' or template.name == 'product'
@@ -34,12 +37,12 @@
         <path d="M18.3 3.5h3.4l.9 8.4h-5.2Z" transform="rotate({{ angle }} 20 20)"></path>
       {%- endfor -%}
     </svg>
-    <span>{{ brand_name | default: 'Shade Studio' | escape }}</span>
+    <span>{{ brand_name | escape }}</span>
   </a>
   <nav class="shade-showroom__nav" aria-label="Store navigation">
     <a href="{{ catalog_url }}"{% if active_page == "catalog" %} aria-current="page"{% endif %}>Shop shades</a>
     <a href="{{ guide_url }}"{% if active_page == "shade-guide" %} aria-current="page"{% endif %}>Shade guide</a>
-    <a href="{{ studio_url }}"{% if active_page == "shade-studio" %} aria-current="page"{% endif %}>Lighting at home</a>
+    <a href="{{ studio_url }}"{% if active_page == "shade-studio" %} aria-current="page"{% endif %}>Our story</a>
   </nav>
   <div class="shade-showroom__side">
     <a class="shade-showroom__cart" href="{{ routes.search_url }}" aria-label="{{ 'general.search.search' | t }}">
