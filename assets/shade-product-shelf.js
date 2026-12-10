@@ -10,12 +10,13 @@ class ShadeProductShelf extends HTMLElement {
     const name = position.querySelector('.shade-product-shelf__name');
     const details = position.querySelector('.shade-product-shelf__details');
     const compact = window.matchMedia('(max-width: 749px)');
+    const wide = window.matchMedia('(min-width: 1200px)');
     const listeners = new AbortController();
     this.listeners = listeners;
     let selected = Math.floor(items.length / 2);
 
     const update = () => {
-      const limit = compact.matches ? 1 : 2;
+      const limit = wide.matches ? 3 : compact.matches ? 1 : 2;
       items.forEach((item, index) => {
         let offset = index - selected;
         if (offset > items.length / 2) offset -= items.length;
