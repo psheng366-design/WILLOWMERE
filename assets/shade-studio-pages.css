@@ -632,7 +632,7 @@ body:has(.shade-studio-page--lighting) .shade-showroom__bar--interior {
 
 
 .shade-room-gallery__stage:has(.shade-room-gallery__film) {
-  aspect-ratio: 1920 / 1000;
+  aspect-ratio: 1920 / 900;
 }
 .shade-room-gallery__stage .shade-room-gallery__film,
 .shade-room-gallery__stage .shade-room-gallery__still {
