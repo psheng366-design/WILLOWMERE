@@ -15,6 +15,8 @@ class ShadeRoomGallery extends HTMLElement {
     let requestedChapter;
     let passedTime = 0;
     let holdTimer;
+    let previewedChapter;
+    let frame;
 
     const showChapter = (chapter) => {
       if (!chapter || chapter === active) return;
@@ -23,8 +25,13 @@ class ShadeRoomGallery extends HTMLElement {
       panels.forEach((panel) => { panel.hidden = panel.dataset.roomCopy !== chapter.dataset.room; });
     };
 
-    const showStill = (chapter) => {
-      stills.forEach((still) => { still.hidden = still.dataset.tourStill !== chapter?.dataset.room; });
+    const showStill = (chapter, blend = false) => {
+      stills.forEach((still) => {
+        const visible = still.dataset.tourStill === chapter?.dataset.room;
+        if (visible && still.hidden) still.classList.toggle('shade-room-gallery__still--blend', blend);
+        if (!visible) still.classList.remove('shade-room-gallery__still--blend');
+        still.hidden = !visible;
+      });
     };
 
     const nearestChapter = () => chapters.reduce((nearest, chapter) =>
@@ -49,6 +56,7 @@ class ShadeRoomGallery extends HTMLElement {
 
     const start = async () => {
       clearHold();
+      previewedChapter = undefined;
       if (video.ended || requestedChapter === last) video.currentTime = 0;
       requestedChapter = undefined;
       passedTime = video.currentTime;
@@ -64,6 +72,7 @@ class ShadeRoomGallery extends HTMLElement {
 
     const seek = (chapter) => {
       clearHold();
+      previewedChapter = undefined;
       requestedChapter = chapter;
       video.pause();
       showChapter(chapter);
@@ -81,21 +90,34 @@ class ShadeRoomGallery extends HTMLElement {
     video.addEventListener('loadedmetadata', () => {
       if (requestedChapter) seek(requestedChapter);
     });
-    video.addEventListener('timeupdate', () => {
+    const watchPlayback = () => {
       if (video.paused || requestedChapter || holdTimer !== undefined) return;
-      const chapter = chapters.find((button) =>
-        chapterTime(button) > passedTime && chapterTime(button) <= video.currentTime
-      );
+      const chapter = chapters.find((button) => chapterTime(button) > passedTime);
       if (!chapter) return;
 
-      seek(chapter);
-      if (chapter !== last) {
-        holdTimer = window.setTimeout(start, 2500);
-        updatePlay();
+      const remaining = chapterTime(chapter) - video.currentTime;
+      if (remaining <= 0) {
+        seek(chapter);
+        if (chapter !== last) {
+          holdTimer = window.setTimeout(start, 2500);
+          updatePlay();
+        }
+        return;
       }
+      if (remaining <= video.playbackRate * .26 && previewedChapter !== chapter) {
+        previewedChapter = chapter;
+        showStill(chapter, true);
+      }
+      frame = window.requestAnimationFrame(watchPlayback);
+    };
+    video.addEventListener('playing', () => {
+      window.cancelAnimationFrame(frame);
+      showStill();
+      previewedChapter = undefined;
+      frame = window.requestAnimationFrame(watchPlayback);
     });
-    video.addEventListener('playing', () => showStill());
     video.addEventListener('pause', () => {
+      window.cancelAnimationFrame(frame);
       const chapter = requestedChapter ?? nearestChapter();
       showChapter(chapter);
       showStill(chapter);
@@ -121,7 +143,10 @@ class ShadeRoomGallery extends HTMLElement {
       play.hidden = true;
       controls.hidden = true;
     }, { capture: true });
-    this.clearHold = clearHold;
+    this.clearHold = () => {
+      clearHold();
+      window.cancelAnimationFrame(frame);
+    };
     showChapter(first);
     showStill(first);
     video.defaultPlaybackRate = 2.5;

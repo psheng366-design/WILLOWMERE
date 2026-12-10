@@ -605,3 +605,14 @@ body:has(.shade-studio-page--lighting) .shade-showroom__bar--interior {
   object-fit: contain;
 }
 .shade-room-gallery__stage .shade-room-gallery__still[hidden] { display: none; }
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .shade-room-gallery__stage .shade-room-gallery__still--blend {
+    animation: shade-tour-still-in .23s ease-out both;
+  }
+}
+@keyframes shade-tour-still-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
