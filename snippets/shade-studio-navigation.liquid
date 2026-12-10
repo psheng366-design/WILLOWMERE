@@ -28,7 +28,7 @@
 -%}
 
 <header class="shade-showroom__bar{% if interior %} shade-showroom__bar--interior{% endif %}">
-  <a class="shade-showroom__logo" href="{{ routes.root_url }}">
+  <a class="shade-showroom__logo" href="{% if interior %}{{ routes.root_url }}{% else %}#MainContent{% endif %}">
     <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
       {%- for angle in ray_angles -%}
         <path d="M18.3 3.5h3.4l.9 8.4h-5.2Z" transform="rotate({{ angle }} 20 20)"></path>

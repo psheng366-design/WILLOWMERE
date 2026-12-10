@@ -330,9 +330,7 @@
       {%- render 'cart-drawer' -%}
     {%- endif -%}
 
-    {%- if request.page_type == 'index' -%}
-      {% sections 'header-group' %}
-    {%- else -%}
+    {%- if request.page_type != 'index' -%}
       {{ 'shade-showroom.css' | asset_url | stylesheet_tag }}
       {{ 'shade-studio-pages.css' | asset_url | stylesheet_tag }}
       {%- style -%}
