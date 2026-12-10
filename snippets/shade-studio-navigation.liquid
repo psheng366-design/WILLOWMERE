@@ -39,7 +39,7 @@
   <nav class="shade-showroom__nav" aria-label="Store navigation">
     <a href="{{ catalog_url }}"{% if active_page == "catalog" %} aria-current="page"{% endif %}>Shop shades</a>
     <a href="{{ guide_url }}"{% if active_page == "shade-guide" %} aria-current="page"{% endif %}>Shade guide</a>
-    <a href="{{ studio_url }}"{% if active_page == "shade-studio" %} aria-current="page"{% endif %}>Our studio</a>
+    <a href="{{ studio_url }}"{% if active_page == "shade-studio" %} aria-current="page"{% endif %}>Lighting at home</a>
   </nav>
   <div class="shade-showroom__side">
     <a class="shade-showroom__cart" href="{{ routes.search_url }}" aria-label="{{ 'general.search.search' | t }}">
