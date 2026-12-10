@@ -15,7 +15,7 @@ class ShadeProductShelf extends HTMLElement {
     let selected = Math.floor(items.length / 2);
 
     const update = () => {
-      const limit = compact.matches ? 2 : 4;
+      const limit = compact.matches ? 1 : 2;
       items.forEach((item, index) => {
         let offset = index - selected;
         if (offset > items.length / 2) offset -= items.length;

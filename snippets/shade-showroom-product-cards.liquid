@@ -4,14 +4,26 @@
   @param {number} display_limit - Maximum number of cards.
 {% enddoc %}
 
-<ul class="shade-showroom__grid">
+<ul class="shade-showroom__grid shade-product-grid" role="list">
   {%- for shade in lampshades.products limit: display_limit -%}
     <li>
-      <a class="shade-showroom__shade-card" href="{{ shade.url }}">
+      <a class="shade-showroom__shade-card shade-product-card" href="{{ shade.url }}">
+        <div class="shade-product-card__media">
         {%- if shade.featured_image -%}
           {{ shade.featured_image | image_url: width: 760 | image_tag: widths: '180, 320, 480, 640, 760', sizes: '(max-width: 600px) 45vw, (max-width: 900px) 30vw, 220px', loading: 'lazy', alt: '' }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag }}
         {%- endif -%}
-        <span>{{ shade.title | escape }}</span><small>{{ shade.price | money }}</small>
+        </div>
+        <div class="shade-product-card__body">
+          <span>{{ shade.title | escape }}</span>
+          {%- assign formatted_price = shade.price | money -%}
+          <small>{% if shade.price_varies %}{{ 'products.product.price.from_price_html' | t: price: formatted_price }}{% else %}{{ formatted_price }}{% endif %}</small>
+          {%- if shade.available == false -%}
+            <small>{{ 'products.product.sold_out' | t }}</small>
+          {%- endif -%}
+          <span class="shade-product-card__action">View product <span aria-hidden="true">↗</span></span>
+        </div>
       </a>
     </li>
   {%- endfor -%}
