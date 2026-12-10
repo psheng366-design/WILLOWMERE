@@ -484,12 +484,118 @@
   .shade-room-gallery__heading h1 { font-size: clamp(36px, 9vw, 66px); }
   .shade-room-gallery__panel { grid-area: 3 / 1; width: auto; justify-self: stretch; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .shade-room-gallery__stage figure:not([hidden]), .shade-room-gallery__panel > div:not([hidden]) {
-    animation: shade-room-reveal .48s ease both;
+
+
+
+.shade-room-gallery__stage .shade-room-gallery__film {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.shade-room-gallery__play:not([hidden]) {
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 6px 18px;
+  border: 1px solid #f3d4aa;
+  border-radius: 24px;
+  color: #302016;
+  background: #f3d4aa;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.shade-room-gallery__play:focus-visible { outline: 2px solid #fff7e9; outline-offset: 3px; }
+@media (max-width: 749px) {
+  .shade-room-gallery__stage:has(.shade-room-gallery__film) { aspect-ratio: 16 / 9; }
+  .shade-room-gallery__stage .shade-room-gallery__film { object-fit: contain; }
+}
+
+
+/* Keep the brand film unobstructed and give its controls their own row. */
+body:has(.shade-studio-page--lighting) {
+  position: relative;
+}
+body:has(.shade-studio-page--lighting) > .section-header.header-wrapper {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  width: 100%;
+  max-width: 100%;
+  background: transparent;
+  border: 0;
+}
+body:has(.shade-studio-page--lighting) .shade-showroom__bar--interior {
+  box-sizing: border-box;
+  background: none;
+}
+.shade-room-gallery__stage:has(.shade-room-gallery__film) {
+  min-height: 0;
+  aspect-ratio: 854 / 480;
+}
+.shade-room-gallery__stage .shade-room-gallery__film {
+  object-fit: contain;
+}
+.shade-room-gallery__stage::after {
+  background: linear-gradient(180deg, #20140f73, transparent 17%, transparent 77%, #20140f66);
+}
+.shade-room-gallery__heading {
+  padding-bottom: clamp(16px, 2.4vw, 40px);
+}
+.shade-room-gallery__heading .shade-brand-story__name {
+  margin-bottom: 7px;
+  font-size: clamp(11px, .9vw, 15px);
+}
+.shade-room-gallery__heading h1 { font-size: clamp(26px, 3.2vw, 61px); }
+.shade-room-gallery__controls:not([hidden]) {
+  grid-area: 2 / 1;
+  justify-self: stretch;
+  justify-content: center;
+  padding: 10px var(--lighting-gutter);
+  background: #f0e8db;
+  color: #38281e;
+}
+.shade-room-gallery__controls button {
+  border-color: #a58c76;
+  background: transparent;
+}
+.shade-room-gallery__controls button:focus-visible { outline-color: #38281e; }
+.shade-room-gallery__panel {
+  width: min(30%, 348px);
+  padding: clamp(12px, 1.5vw, 23px);
+  margin: clamp(12px, 1.8vw, 30px) var(--lighting-gutter);
+  border-radius: 12px;
+  background: #33241ab3;
+  backdrop-filter: blur(8px);
+}
+.shade-room-gallery__panel h2 { font-size: clamp(18px, 1.8vw, 31px); }
+.shade-room-gallery__panel p {
+  margin-top: 6px;
+  font-size: clamp(13px, 1vw, 16px);
+}
+.shade-room-gallery__play:not([hidden]) { min-height: 40px; margin-top: 12px; }
+@media (max-width: 749px) {
+  .shade-room-gallery__heading { padding-bottom: 12px; }
+  .shade-room-gallery__heading h1 { font-size: clamp(22px, 5vw, 36px); }
+  .shade-room-gallery__panel {
+    width: auto;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: #30231a;
+    backdrop-filter: none;
+    padding-inline: var(--lighting-gutter);
   }
 }
-@keyframes shade-room-reveal {
-  from { opacity: .5; }
-  to { opacity: 1; }
+
+
+.shade-room-gallery__stage .shade-room-gallery__still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
+.shade-room-gallery__stage .shade-room-gallery__still[hidden] { display: none; }

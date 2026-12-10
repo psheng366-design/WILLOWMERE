@@ -51,32 +51,51 @@
     {%- when 'studio' -%}
       <shade-room-gallery class="shade-room-gallery" aria-label="Explore WILLOWMERE lighting">
         <div class="shade-room-gallery__stage">
-          <figure data-room-photo="living">
-            {% render 'shade-studio-image',
-              photo: section.settings.morning_image,
-              asset_name: 'showroom-morning.jpg',
-              alt_text: 'Daylight falling across a room with botanical and perforated lampshades',
-              image_sizes: '100vw'
-            %}
-          </figure>
-          <figure data-room-photo="dining" hidden>
-            <img src="{{ 'studio-life-dining.jpg' | asset_img_url: '1440x' }}" width="1448" height="1086" decoding="async" alt="A lit floral pendant above a dinner table">
-          </figure>
-          <figure data-room-photo="bedroom" hidden>
-            <img src="{{ 'studio-life-bedside.jpg' | asset_img_url: '1440x' }}" width="1448" height="1086" decoding="async" alt="A warm geometric lampshade beside a bed">
-          </figure>
+          {%- assign tour_video = section.settings.tour_video -%}
+          {%- assign tour_source = tour_video.sources | where: 'format', 'mp4' | last -%}
+          {%- if tour_source != blank -%}
+            <video class="shade-room-gallery__film" preload="metadata" playsinline muted controls
+              poster="{{ 'willowmere-tour-arrival.png' | asset_url }}"
+              aria-label="WILLOWMERE home lighting tour">
+              <source src="{{ tour_source.url }}" type="video/mp4">
+            </video>
+            <img class="shade-room-gallery__still" data-tour-still="arrival" src="{{ 'willowmere-tour-arrival.png' | asset_url }}" width="1672" height="941" alt="Garden path leading to the WILLOWMERE home" decoding="async">
+            <img class="shade-room-gallery__still" data-tour-still="door" src="{{ 'willowmere-tour-door.png' | asset_url }}" width="1672" height="941" alt="Oak entrance door with warm lighting" decoding="async" hidden>
+            <img class="shade-room-gallery__still" data-tour-still="living" src="{{ 'willowmere-tour-living.png' | asset_url }}" width="1672" height="941" alt="Botanical lampshade in the living room" decoding="async" hidden>
+            <img class="shade-room-gallery__still" data-tour-still="dining" src="{{ 'willowmere-tour-dining.png' | asset_url }}" width="1672" height="941" alt="Perforated pendant over the dining table" decoding="async" hidden>
+            <img class="shade-room-gallery__still" data-tour-still="bedroom" src="{{ 'willowmere-tour-bedroom.png' | asset_url }}" width="1672" height="941" alt="Warm bedside lamp in the bedroom" decoding="async" hidden>
+          {%- else -%}
+            <figure>
+              {% render 'shade-studio-image',
+                photo: section.settings.morning_image,
+                asset_name: 'showroom-morning.jpg',
+                alt_text: 'WILLOWMERE lighting in natural daylight',
+                image_sizes: '100vw'
+              %}
+            </figure>
+          {%- endif -%}
         </div>
         <div class="shade-room-gallery__heading">
           <span class="shade-brand-story__name">WILLOWMERE</span>
           <h1>A little closer to nature</h1>
         </div>
         <div class="shade-room-gallery__controls" role="group" aria-label="Choose a room" hidden>
-          <button type="button" data-room="living" aria-pressed="true" aria-controls="LivingLight-{{ section.id }}"><span aria-hidden="true"></span>Living room</button>
-          <button type="button" data-room="dining" aria-pressed="false" aria-controls="DiningLight-{{ section.id }}"><span aria-hidden="true"></span>Dining room</button>
-          <button type="button" data-room="bedroom" aria-pressed="false" aria-controls="BedroomLight-{{ section.id }}"><span aria-hidden="true"></span>Bedroom</button>
+          <button type="button" data-room="arrival" data-time="0" aria-pressed="true" aria-controls="ArrivalLight-{{ section.id }}"><span aria-hidden="true"></span>Arrival</button>
+          <button type="button" data-room="door" data-time="5" aria-pressed="false" aria-controls="DoorLight-{{ section.id }}"><span aria-hidden="true"></span>Front door</button>
+          <button type="button" data-room="living" data-time="9.8" aria-pressed="false" aria-controls="LivingLight-{{ section.id }}"><span aria-hidden="true"></span>Living room</button>
+          <button type="button" data-room="dining" data-time="14.8" aria-pressed="false" aria-controls="DiningLight-{{ section.id }}"><span aria-hidden="true"></span>Dining room</button>
+          <button type="button" data-room="bedroom" data-time="19.5" aria-pressed="false" aria-controls="BedroomLight-{{ section.id }}"><span aria-hidden="true"></span>Bedroom</button>
         </div>
         <div class="shade-room-gallery__panel" aria-live="polite">
-          <div id="LivingLight-{{ section.id }}" data-room-copy="living">
+          <div id="ArrivalLight-{{ section.id }}" data-room-copy="arrival">
+            <h2>Come on in</h2>
+            <p>Follow the light from the garden path to the rooms we spend our days in.</p>
+          </div>
+          <div id="DoorLight-{{ section.id }}" data-room-copy="door" hidden>
+            <h2>A warm welcome</h2>
+            <p>Warm light at the entrance leads from the garden into the home.</p>
+          </div>
+          <div id="LivingLight-{{ section.id }}" data-room-copy="living" hidden>
             <h2>Soft light for everyday living</h2>
             <p>Botanical prints bring the detail of leaves and stems into the room. In daylight, their colours sit naturally beside wood, woven textures and linen.</p>
           </div>
@@ -88,6 +107,7 @@
             <h2>The last light of the day</h2>
             <p>A warm bedside lamp softens the room after dark and keeps enough light close by for a few pages of a book.</p>
           </div>
+          <button class="shade-room-gallery__play" type="button" data-tour-play hidden>Play the tour <span aria-hidden="true">▶</span></button>
         </div>
       </shade-room-gallery>
       <script type="module" src="{{ 'shade-room-gallery.js' | asset_url }}"></script>
@@ -153,6 +173,7 @@
       ],
       "default": "catalog"
     },
+    { "type": "video", "id": "tour_video", "label": "Home tour video" },
     { "type": "image_picker", "id": "morning_image", "label": "Morning showroom photo" },
     { "type": "image_picker", "id": "night_image", "label": "Night showroom photo" }
   ]
