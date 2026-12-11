@@ -13,9 +13,13 @@
       "type": "shade-studio-page",
       "settings": {
         "page_kind": "studio",
-        "tour_living": "shopify://files/videos/willowmere-room-1.mp4",
-        "tour_dining": "shopify://files/videos/willowmere-room-2.mp4",
-        "tour_bedroom": "shopify://files/videos/willowmere-room-3.mp4"
+        "tour_still_arrival": "shopify://shop_images/1.jpg",
+        "tour_still_living": "shopify://shop_images/2.jpg",
+        "tour_still_dining": "shopify://shop_images/3.jpg",
+        "tour_still_bedroom": "shopify://shop_images/4.jpg",
+        "tour_living": "shopify://files/videos/视频1.mp4",
+        "tour_dining": "shopify://files/videos/视频2.mp4",
+        "tour_bedroom": "shopify://files/videos/视频3.mp4"
       }
     }
   },
