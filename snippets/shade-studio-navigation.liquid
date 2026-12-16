@@ -2,7 +2,7 @@
   if brand_name == blank or brand_name == 'Shade Studio'
     assign brand_name = 'WILLOWMERE'
   endif
-  assign logo_width = settings.logo_width | default: 100
+  assign logo_width = settings.logo_width | default: 100 | times: 3 | at_most: 360
   assign nav_logo = settings.logo
   if nav_logo != blank
     assign logo_source_width = logo_width | times: 2 | at_most: nav_logo.width
@@ -42,13 +42,13 @@
 -%}
 
 <header class="shade-showroom__bar{% if interior %} shade-showroom__bar--interior{% endif %}">
-  <a class="shade-showroom__logo" href="{% if interior %}{{ routes.root_url }}{% else %}#MainContent{% endif %}">
+  <a class="shade-showroom__logo" style="position: relative; min-width: 0; width: min({{ logo_width }}px, 43vw); height: clamp(44px, 7vw, 86px);" href="{% if interior %}{{ routes.root_url }}{% else %}#MainContent{% endif %}">
     <img
       src="{{ logo_src | escape }}"
       width="{{ logo_image_width }}"
       height="{{ logo_image_height }}"
       alt="{{ brand_name | escape }}"
-      style="display: block; width: auto; height: auto; max-width: min({{ logo_width }}px, 38vw); max-height: 58px;"
+      style="position: absolute; inset: 50% auto auto 0; display: block; width: 100%; height: auto; max-height: clamp(84px, 12vw, 180px); object-fit: contain; object-position: left center; transform: translateY(-50%);"
     >
   </a>
   <nav class="shade-showroom__nav" aria-label="Store navigation">
