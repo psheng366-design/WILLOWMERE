@@ -2,7 +2,18 @@
   if brand_name == blank or brand_name == 'Shade Studio'
     assign brand_name = 'WILLOWMERE'
   endif
-  assign ray_angles = '0,30,60,90,120,150,180,210,240,270,300,330' | split: ','
+  assign logo_width = settings.logo_width | default: 100
+  assign nav_logo = settings.logo
+  if nav_logo != blank
+    assign logo_source_width = logo_width | times: 2 | at_most: nav_logo.width
+    assign logo_src = nav_logo | image_url: width: logo_source_width
+    assign logo_image_width = nav_logo.width
+    assign logo_image_height = nav_logo.height
+  else
+    assign logo_src = 'willowmere-villa-logo.gif' | asset_url
+    assign logo_image_width = 896
+    assign logo_image_height = 504
+  endif
   assign active_page = template.suffix
   if active_page == 'shade-catalog' or template.name == 'product'
     assign active_page = 'catalog'
@@ -32,12 +43,13 @@
 
 <header class="shade-showroom__bar{% if interior %} shade-showroom__bar--interior{% endif %}">
   <a class="shade-showroom__logo" href="{% if interior %}{{ routes.root_url }}{% else %}#MainContent{% endif %}">
-    <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-      {%- for angle in ray_angles -%}
-        <path d="M18.3 3.5h3.4l.9 8.4h-5.2Z" transform="rotate({{ angle }} 20 20)"></path>
-      {%- endfor -%}
-    </svg>
-    <span>{{ brand_name | escape }}</span>
+    <img
+      src="{{ logo_src | escape }}"
+      width="{{ logo_image_width }}"
+      height="{{ logo_image_height }}"
+      alt="{{ brand_name | escape }}"
+      style="display: block; width: auto; height: auto; max-width: min({{ logo_width }}px, 38vw); max-height: 58px;"
+    >
   </a>
   <nav class="shade-showroom__nav" aria-label="Store navigation">
     <a href="{{ catalog_url }}"{% if active_page == "catalog" %} aria-current="page"{% endif %}>Shop shades</a>
