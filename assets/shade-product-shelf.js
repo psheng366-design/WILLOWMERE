@@ -37,6 +37,15 @@ class ShadeProductShelf extends HTMLElement {
     };
 
     this.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const index = items.indexOf(event.target.closest('.shade-product-grid > li'));
+      if (index !== -1) {
+        if (index === selected) return;
+        event.preventDefault();
+        selected = index;
+        update();
+        return;
+      }
       const step = event.target.closest('[data-shelf-step]');
       if (!step) return;
       selected = (selected + Number(step.dataset.shelfStep) + items.length) % items.length;
